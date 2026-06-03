@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form 4 English Thematic Vocabulary Master Portal - Unit 1</title>
+    <style>
+        :root {
+            --primary: #6c5ce7;
+            --secondary: #a29bfe;
+            --success: #00b894;
+            --danger: #d63031;
+            --background: #f1f2f6;
+            --card-bg: #ffffff;
+            --text: #2d3436;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: var(--background);
+            color: var(--text);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px 15px;
+        }
+
+        .portal-container {
+            background: var(--card-bg);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 600px;
+            padding: 25px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        h1 { font-size: 1.6rem; color: var(--primary); margin-bottom: 8px; }
+        .subtitle { font-size: 0.95rem; color: #7f8c8d; margin-bottom: 25px; }
+
+        /* --- Unit Selection Layout --- */
+        .unit-selector-container {
+            background: #f8fafc;
+            border: 2px dashed #cbd5e1;
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        .unit-label { font-size: 0.85rem; font-weight: bold; color: var(--primary); margin-bottom: 8px; display: block; }
+        .unit-grid { display: grid; grid-template-columns: 1fr; gap: 6px; }
+        .unit-tab-btn { background: #fff; border: 2px solid #e2e8f0; border-radius: 8px; padding: 8px 4px; font-size: 0.8rem; font-weight: bold; color: #4a5568; cursor: pointer; transition: all 0.2s; text-align: center; }
+        .unit-tab-btn:hover { border-color: var(--secondary); background: #fdfeff; }
+        .unit-tab-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+        /* --- Profile Screen --- */
+        #login-screen { display: none; }
+        .form-group { text-align: left; margin-bottom: 15px; }
+        .form-group label { font-weight: 600; font-size: 0.9rem; color: #475569; display: block; margin-bottom: 6px; }
+        .form-input { width: 100%; padding: 12px; border: 2px solid #cbd5e1; border-radius: 8px; font-size: 1rem; outline: none; }
+        .form-input:focus { border-color: var(--primary); }
+
+        /* --- Level Selector View --- */
+        #level-screen { display: block; }
+        .student-chip { background: #edf2f7; padding: 8px 15px; border-radius: 30px; font-size: 0.9rem; font-weight: 600; color: #4a5568; display: inline-flex; align-items: center; gap: 10px; margin-bottom: 20px; }
+        .edit-profile { font-size: 0.8rem; color: var(--primary); cursor: pointer; text-decoration: underline; }
+        
+        .level-btn {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 15px;
+            border: 2px solid #e2e8f0;
+            background: #f8f9fa;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: left;
+        }
+        .level-btn:hover { transform: translateY(-2px); border-color: var(--primary); background: #fff; }
+        .level-badge { padding: 6px 12px; border-radius: 20px; font-weight: bold; font-size: 0.85rem; color: #fff; }
+        .badge-basic { background: #00b894; }
+        .badge-inter { background: #0984e3; }
+        .badge-advanced { background: #d63031; }
+
+        /* --- Dashboard Menu View --- */
+        #menu-screen { display: none; }
+        .quiz-grid {
+            display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;
+            max-height: 45vh; overflow-y: auto; padding-right: 5px; margin-bottom: 15px;
+        }
+        .quiz-grid::-webkit-scrollbar { width: 6px; }
+        .quiz-grid::-webkit-scrollbar-thumb { background-color: var(--secondary); border-radius: 4px; }
+        
+        .quiz-card {
+            background: #f8f9fa; border: 2px solid #e2e8f0; border-radius: 12px;
+            padding: 12px; display: flex; justify-content: space-between; align-items: center;
+            cursor: pointer; transition: all 0.2s ease; text-align: left;
+        }
+        .quiz-card:hover { border-color: var(--primary); transform: translateY(-2px); background: #fff; }
+        .quiz-status { font-size: 0.85rem; font-weight: bold; color: #94a3b8; padding: 4px 10px; border-radius: 20px; background: #edf2f7; }
+        .quiz-status.completed { color: #ffffff; background: var(--success); }
+
+        /* --- Active Quiz View --- */
+        #quiz-screen { display: none; }
+        .header-actions { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+        .back-btn { background: #e2e8f0; color: #475569; border: none; padding: 6px 12px; font-size: 0.85rem; border-radius: 6px; cursor: pointer; font-weight: 600; }
+        .back-btn:hover { background: #cbd5e1; }
+        .progress-container { width: 100%; height: 12px; background: #dfe6e9; border-radius: 6px; margin-bottom: 25px; overflow: hidden; }
+        .progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, var(--secondary), var(--primary)); transition: width 0.3s ease; }
+        .question-counter { font-weight: bold; color: var(--primary); }
+        .category-tag { display: inline-block; padding: 4px 10px; background: #ffeaa7; color: #d63031; border-radius: 5px; font-size: 0.8rem; font-weight: bold; margin-bottom: 15px; }
+        .chinese-hint { font-size: 1.4rem; font-weight: bold; margin-bottom: 15px; color: #2c3e50; }
+        .sentence-box { font-size: 1.1rem; line-height: 1.6; margin-bottom: 20px; color: #4a5568; background: #f8f9fa; padding: 15px; border-left: 4px solid var(--primary); border-radius: 4px; text-align: left; }
+
+        /* Mechanics */
+        .word-slots { display: flex; justify-content: center; gap: 6px; margin-bottom: 25px; flex-wrap: wrap; }
+        .slot { width: 28px; height: 38px; border-bottom: 3px solid #b2bec3; font-size: 1.4rem; font-weight: bold; text-transform: uppercase; display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
+        .slot.space { border-bottom: none; width: 15px; }
+        .slot.filled { border-bottom-color: var(--primary); color: var(--primary); }
+        .slot.correct-pulse { border-bottom-color: var(--success); color: var(--success) !important; transform: scale(1.05); }
+        
+        .input-box { width: 100%; padding: 12px; font-size: 1.2rem; border: 2px solid #b2bec3; border-radius: 10px; text-align: center; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 20px; outline: none; transition: all 0.3s; }
+        .input-box:focus { border-color: var(--primary); box-shadow: 0 0 10px rgba(108, 92, 231, 0.2); }
+        .input-box.correct-flash { border-color: var(--success); background-color: #e8f5e9; color: #2e7d32; }
+        .input-box.wrong-flash { border-color: var(--danger); background-color: #ffebee; color: #c62828; }
+
+        .choices-container { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 20px; }
+        .choice-btn { background: #ffffff; border: 2px solid #cbd5e1; padding: 14px; border-radius: 10px; font-size: 1.1rem; font-weight: 600; cursor: pointer; transition: all 0.2s; text-align: center; color: #334155; }
+        .choice-btn:hover { border-color: var(--primary); background: #f8faff; }
+        .choice-btn.correct { background: var(--success) !important; color: white !important; border-color: var(--success) !important; animation: pop 0.3s ease; }
+        .choice-btn.wrong { background: var(--danger) !important; color: white !important; border-color: var(--danger) !important; animation: shake 0.3s ease; }
+
+        .btn { background: var(--primary); color: white; border: none; padding: 12px 25px; font-size: 1rem; border-radius: 10px; cursor: pointer; font-weight: bold; width: 100%; box-shadow: 0 4px 6px rgba(0,0,0,0.1); margin-bottom: 10px; }
+        .btn:hover { background: #5649c0; }
+        
+        .feedback { margin-top: 15px; font-size: 1.1rem; font-weight: bold; min-height: 45px; display: flex; align-items: center; justify-content: center; border-radius: 10px; color: #fff; transition: all 0.2s; opacity: 0; }
+        .feedback.show { opacity: 1; }
+        .feedback.correct { background-color: var(--success); animation: pop 0.3s ease; }
+        .feedback.wrong { background-color: var(--danger); animation: shake 0.3s ease; }
+
+        /* --- Result View --- */
+        #result-screen { display: none; }
+        .score-text { font-size: 2rem; font-weight: bold; margin: 20px 0; color: var(--success); }
+        #confetti-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 999; }
+
+        /* --- Dashboard Leaderboard --- */
+        .ranking-section { background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 15px; padding: 15px; margin-top: 25px; text-align: left; }
+        .ranking-title { font-weight: bold; color: var(--primary); margin-bottom: 12px; font-size: 1.05rem; display: flex; align-items: center; justify-content: space-between; }
+        .leaderboard-table { width: 100%; border-collapse: collapse; margin-top: 5px; font-size: 0.9rem; }
+        .leaderboard-table th { background: #edf2f7; color: #4a5568; padding: 8px; text-align: left; font-weight: 600; }
+        .leaderboard-table td { padding: 8px; border-bottom: 1px solid #e2e8f0; color: #2d3436; }
+        .leaderboard-table tr:nth-child(even) { background: #f1f5f9; }
+        .rank-badge { display: inline-block; width: 22px; height: 22px; line-height: 22px; text-align: center; border-radius: 50%; font-weight: bold; font-size: 0.8rem; }
+        .rank-1 { background: #ffd700; color: #000; }
+        .rank-2 { background: #c0c0c0; color: #000; }
+        .rank-3 { background: #cd7f32; color: #fff; }
+        
+        .sync-loader { font-size: 0.8rem; color: #94a3b8; font-style: italic; font-weight: normal; }
+        .footer-watermark { margin-top: 25px; font-size: 0.8rem; color: #b2bec3; font-weight: 500; border-top: 1px solid #f1f2f6; padding-top: 12px; }
+
+        @keyframes pop { 0% { transform: scale(0.8); } 50% { transform: scale(1.1); } 100% { transform: scale(1); } }
+        @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+    </style>
+</head>
+<body>
+
+    <canvas id="confetti-canvas"></canvas>
+
+    <div class="portal-container">
+        
+        <div id="login-screen">
+            <h1>Student Profile Initialization</h1>
+            <p class="subtitle">Please enter your metrics to access assignment validation tools</p>
+            <div class="form-group">
+                <label>Class</label>
+                <input type="text" id="student-class" class="form-input" placeholder="e.g. 4D">
+            </div>
+            <div class="form-group">
+                <label>Class Number</label>
+                <input type="number" id="student-number" class="form-input" placeholder="e.g. 15">
+            </div>
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" id="student-name" class="form-input" placeholder="e.g. Tiffany Lau">
+            </div>
+            <button class="btn" onclick="saveStudentProfile()">Enter Vocabulary Portal</button>
+        </div>
+        
+        <div id="level-screen">
+            <h1>Form 4 Thematic Vocabulary Master</h1>
+            <p class="subtitle">Select your difficulty level below to begin</p>
+            
+            <div class="student-chip">
+                <span id="student-display-tag">User: Loading...</span>
+                <span class="edit-profile" onclick="showRegistrationForm()">Switch User</span>
+            </div>
+
+            <div class="unit-selector-container">
+                <span class="unit-label">🎯 Active Vocabulary Target Theme:</span>
+                <div class="unit-grid">
+                    <button class="unit-tab-btn active" id="utab-1" onclick="switchUnit(1)">U1</button>
+                </div>
+                <p id="unit-title-display" style="font-size:0.85rem; font-weight:600; color:#4a5568; margin-top:8px; text-align:center;">Unit 1: Study and School Life</p>
+            </div>
+
+            <button class="level-btn" onclick="selectLevel('basic')">
+                <div>
+                    <h3 style="color:#00b894;">Basic Level</h3>
+                    <p style="font-size:0.85rem; color:#7f8c8d; margin-top:4px;">Multiple Choice (Chinese Meaning → English Word)</p>
+                </div>
+                <span class="level-badge badge-basic">Basic</span>
+            </button>
+
+            <button class="level-btn" onclick="selectLevel('intermediate')">
+                <div>
+                    <h3 style="color:#0984e3;">Intermediate Level</h3>
+                    <p style="font-size:0.85rem; color:#7f8c8d; margin-top:4px;">Spelling Slots (Chinese Meaning → Spell Word)</p>
+                </div>
+                <span class="level-badge badge-inter">Intermediate</span>
+            </button>
+
+            <button class="level-btn" onclick="selectLevel('advanced')">
+                <div>
+                    <h3 style="color:#d63031;">Advanced Level</h3>
+                    <p style="font-size:0.85rem; color:#7f8c8d; margin-top:4px;">Context Cloze (Fill in spreadsheet sentence blank)</p>
+                </div>
+                <span class="level-badge badge-advanced">Advanced</span>
+            </button>
+            
+            <div class="ranking-section">
+                <div class="ranking-title">
+                    <span id="leaderboard-title-text">🏆 Unit 1 Live Ranking Dashboard</span>
+                    <span class="sync-loader" id="sync-status">Syncing cloud...</span>
+                </div>
+                <div style="max-height: 200px; overflow-y: auto;">
+                    <table class="leaderboard-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 12%">Rank</th>
+                                <th style="width: 18%">Class</th>
+                                <th style="width: 45%">Name</th>
+                                <th style="width: 25%">Total Score</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leaderboard-body">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div id="menu-screen">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+                <button class="back-btn" onclick="returnToLevels()">← Change Level</button>
+                <h2 id="dashboard-title" style="font-size:1.1rem; color:var(--primary);">Quizzes</h2>
+            </div>
+            <p class="subtitle" id="dashboard-subtitle">Select an assignment module quiz to start your validation</p>
+            <div class="quiz-grid" id="quiz-grid"></div>
+        </div>
+
+        <div id="quiz-screen">
+            <div class="header-actions">
+                <button class="back-btn" onclick="showMainMenu()">← Exit Quiz</button>
+                <div class="question-counter" id="question-counter">Question 1 / 10</div>
+            </div>
+            
+            <div class="progress-container">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+            
+            <div class="category-tag" id="category-tag">Category</div>
+            <div class="chinese-hint" id="chinese-hint">中文提示</div>
+            
+            <div class="sentence-box" id="sentence-box" style="display:none;"></div>
+            <div class="word-slots" id="word-slots" style="display:none;"></div>
+            <input type="text" class="input-box" id="input-box" placeholder="Type answer here..." autocomplete="off" style="display:none;">
+            <div class="choices-container" id="choices-container" style="display:none;"></div>
+            
+            <button class="btn" id="submit-btn" onclick="checkAnswer()">Submit Answer</button>
+            
+            <div class="feedback" id="feedback">Status</div>
+        </div>
+
+        <div id="result-screen">
+            <h1>🎉 Quiz Completed! 🎉</h1>
+            <p class="subtitle">Well done on finishing this evaluation module assignment!</p>
+            <div class="score-text" id="final-score-text">Score: 0 / 10</div>
+            <button class="btn" id="result-home-btn" onclick="showMainMenu()">Return to Quizzes</button>
+        </div>
+
+        <div class="footer-watermark">Prepared by Ms Tiffany Lau</div>
+
+    </div>
+
+    <script>
+        // --- GOOGLE SPREADSHEET CONFIGURATION ENDPOINT ---
+        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzTQsI15oqFEXpwa0pU3f_v65dzcijNeHfek8FHM2HlDcdwqQSsio-xf4SIgY8YdbwO/exec";
+
+        // Integrated complete verified Unit 1 dictionary database parsed directly from "Thematic_Vocabulary_Study_and_School_Life_S4.xlsx"
+        const fullForm4VocabularyDatabase = {
+            1: [
+                { "word": "cafeteria", "chinese": "（大學或大樓）自助食堂", "cat": "Campus", "sent": "The students gathered in the school _____ to buy hot lunches and chat during the recess break." },
+                { "word": "class size", "chinese": "班額", "cat": "Campus", "sent": "Many educators believe that a smaller _____ allows teachers to give more individual attention to students." },
+                { "word": "library", "chinese": "圖書館", "cat": "Campus", "sent": "You must keep your voice down when revising in the _____ so you do not disturb others." },
+                { "word": "uniform", "chinese": "制服", "cat": "Campus", "sent": "Students are required to wear their official school _____ neatly when attending the morning assembly." },
+                { "word": "ambitious", "chinese": "雄心勃勃的", "cat": "Character", "sent": "The _____ student set a goal to get straight A's in the upcoming mock examinations." },
+                { "word": "aspiring", "chinese": "有抱負的", "cat": "Character", "sent": "As an _____ young scientist, Derek spends his weekends reading academic journals and conducting experiments." },
+                { "word": "avid", "chinese": "狂熱的", "cat": "Character", "sent": "An _____ reader of history books, Chloe has acquired a vast amount of knowledge about ancient civilizations." },
+                { "word": "creativity", "chinese": "創造力", "cat": "Character", "sent": "The school art festival provides an excellent platform for students to express their _____." },
+                { "word": "dependent", "chinese": "依賴的", "cat": "Character", "sent": "Young children are entirely _____ on their parents for food, shelter, and emotional security." },
+                { "word": "hard-working", "chinese": "勤奮的", "cat": "Character", "sent": "The _____ teachers stayed up late into the night to mark the final exam papers carefully." },
+                { "word": "keep one’s nose to the grindstone", "chinese": "埋頭苦幹", "cat": "Character", "sent": "If you want to achieve top grades in the public exam, you must _____ and study diligently." },
+                { "word": "optimistic", "chinese": "樂觀的", "cat": "Character", "sent": "Despite failing his driving test twice, Ken remained _____ about passing it on his third attempt." },
+                { "word": "spirit", "chinese": "精神", "cat": "Character", "sent": "The school team demonstrated excellent sportsmanship and team _____ throughout the inter-school tournament." },
+                { "word": "stressful", "chinese": "有壓力的", "cat": "Character", "sent": "Preparing for secondary school graduation examinations can be a highly _____ experience for teenagers." },
+                { "word": "well behaved", "chinese": "表現良好", "cat": "Character", "sent": "The tour guide praised the students for being extremely _____ during the field trip to the science museum." },
+                { "word": "addiction", "chinese": "上癮", "cat": "Experience", "sent": "The school counselor organized a workshop to educate students about the dangers of video game _____." },
+                { "word": "breaking point", "chinese": "爆發點／極限", "cat": "Experience", "sent": "The intense work pressure and lack of sleep pushed the student to his emotional _____." },
+                { "word": "challenge", "chinese": "挑戰", "cat": "Experience", "sent": "Adapting to the rigorous curriculum of senior secondary school forms a significant _____ for many students." },
+                { "word": "cheer up", "chinese": "（使）振作", "cat": "Experience", "sent": "The classmates brought some fresh flowers and a get-well card to _____ their sick friend in the hospital." },
+                { "word": "concerned", "chinese": "擔心的", "cat": "Experience", "sent": "The form teacher was deeply _____ about Jason's sudden decline in academic performance." },
+                { "word": "daydream", "chinese": "發白日夢", "cat": "Experience", "sent": "The teacher told the student to focus on the blackboard and stop looking out the window to _____." },
+                { "word": "disrupt", "chinese": "擾亂", "cat": "Experience", "sent": "Students should not talk loudly or run around in the corridors, as it will _____ other classes." },
+                { "word": "doubt", "chinese": "懷疑", "cat": "Experience", "sent": "There is no _____ that consistent practice and hard work are the keys to master a new language." },
+                { "word": "embarrassed", "chinese": "尷尬的", "cat": "Experience", "sent": "Tom felt deeply _____ when his mobile phone rang loudly during the silent reading session." },
+                { "word": "failure", "chinese": "失敗", "cat": "Experience", "sent": "We should learn from our past _____ and use them as valuable lessons to achieve future success." },
+                { "word": "fruitful", "chinese": "富有成效的", "cat": "Experience", "sent": "The study group had a highly _____ afternoon, successfully solving ten difficult physics equations." },
+                { "word": "fulfilling", "chinese": "充實的", "cat": "Experience", "sent": "Participating in voluntary work and helping underprivileged children can be a deeply _____ experience." },
+                { "word": "furious", "chinese": "怒不可遏的", "cat": "Experience", "sent": "The school discipline master was _____ when he found out that someone had vandalized the library walls." },
+                { "word": "gratifying", "chinese": "心滿意足的", "cat": "Experience", "sent": "It was immensely _____ for the students to see their hard research work published in the school journal." },
+                { "word": "gruelling", "chinese": "艱辛的", "cat": "Experience", "sent": "After a _____ six-hour exam preparation session, the exhausted students finally went home to rest." },
+                { "word": "guilty", "chinese": "愧疚的", "cat": "Experience", "sent": "Sam felt extremely _____ for playing video games all weekend instead of studying for his chemistry test." },
+                { "word": "happiness", "chinese": "幸福／快樂", "cat": "Experience", "sent": "True _____ does not come from high marks alone, but from a genuine passion for learning new things." },
+                { "word": "hectic", "chinese": "忙碌的", "cat": "Experience", "sent": "With school projects, extra tutorial classes, and sports practices, Mary has a very _____ lifestyle." },
+                { "word": "incident", "chinese": "事件", "cat": "Experience", "sent": "The principal promised to look into the bullying _____ that happened near the school playground yesterday." },
+                { "word": "influence", "chinese": "影響", "cat": "Experience", "sent": "Parents and teachers have a profound _____ on shaping a teenager's values and future character." },
+                { "word": "jealous", "chinese": "嫉妒的", "cat": "Experience", "sent": "Instead of feeling _____ of your peer's success, you should congratulate them and learn from their strengths." },
+                { "word": "meaningful", "chinese": "有意義的", "cat": "Experience", "sent": "The guest speaker delivered a highly _____ lecture on how to cultivate emotional resilience." },
+                { "word": "mental health", "chinese": "精神健康", "cat": "Experience", "sent": "The education bureau has introduced new policies to promote the _____ and well-being of local students." },
+                { "word": "mentally", "chinese": "精神上", "cat": "Experience", "sent": "After revising non-stop for twelve hours, the candidate felt both physically and _____ exhausted." },
+                { "word": "nervous", "chinese": "緊張的", "cat": "Experience", "sent": "The student felt very _____ before standing up on stage to deliver his speech to the audience." },
+                { "word": "obsession", "chinese": "執念／著迷", "cat": "Experience", "sent": "An unhealthy _____ with perfect exam scores can lead to severe anxiety and academic burnout." },
+                { "word": "physically", "chinese": "身體上", "cat": "Experience", "sent": "To keep yourself _____ fit and active, you should exercise for at least thirty minutes every day." },
+                { "word": "pressure", "chinese": "壓力", "cat": "Experience", "sent": "Senior secondary school students often face tremendous academic _____ from their parents and teachers." },
+                { "word": "regret", "chinese": "後悔", "cat": "Experience", "sent": "If you do not pay attention to your studies now, you will certainly _____ it when you grow older." },
+                { "word": "relationship", "chinese": "關係", "cat": "Experience", "sent": "Open communication and mutual respect are essential for building a healthy student-teacher _____." },
+                { "word": "relieved", "chinese": "寬慰的", "cat": "Experience", "sent": "The worried parents felt immensely _____ when they heard that their child had passed the final exam." },
+                { "word": "shame", "chinese": "可惜／遺憾", "cat": "Experience", "sent": "It is a great _____ that Peter missed the school sports day finals due to a sudden ankle injury." },
+                { "word": "soothing", "chinese": "舒緩的", "cat": "Experience", "sent": "Listening to some soft classical music can have a highly _____ effect when you are studying under stress." },
+                { "word": "struggle", "chinese": "奮鬥", "cat": "Experience", "sent": "Many newly arrived non-Chinese speaking students _____ to read and write complex Chinese characters." },
+                { "word": "take part", "chinese": "參加", "cat": "Experience", "sent": "The physical education teacher encouraged every student to _____ in the annual cross-country race." },
+                { "word": "torment", "chinese": "折磨", "cat": "Experience", "sent": "The continuous fear of failing the public exam was a constant source of mental _____ for the candidate." },
+                { "word": "unfortunately", "chinese": "不幸地／遺憾地", "cat": "Experience", "sent": "_____ , the school picnic was canceled at the last minute due to a sudden amber rainstorm warning." },
+                { "word": "wear oneself/somebody out", "chinese": "使人疲憊不堪", "cat": "Experience", "sent": "If you continue to study past midnight every day without rest, you will soon _____ completely." },
+                { "word": "academic", "chinese": "學術的", "cat": "Learning", "sent": "The university provides generous scholarships to reward students with outstanding _____ achievements." },
+                { "word": "academy", "chinese": "學院", "cat": "Learning", "sent": "After finishing secondary school, Linda joined a renowned culinary _____ to pursue her dream of becoming a chef." },
+                { "word": "alumna/alumnus", "chinese": "女／男校友", "cat": "Learning", "sent": "A distinguished _____ of our school, who is now a famous doctor, came back to give an inspirational talk." },
+                { "word": "apprenticeship", "chinese": "學徒制", "cat": "Learning", "sent": "Instead of going to university, Sam chose a technical _____ to learn practical engineering skills directly." },
+                { "word": "approach", "chinese": "方法", "cat": "Learning", "sent": "The innovative teacher adopted a new pedagogical _____ to make history lessons much more engaging." },
+                { "word": "assignment", "chinese": "功課／作業／任務", "cat": "Learning", "sent": "The students were required to submit their written geography _____ before Friday afternoon." },
+                { "word": "break", "chinese": "休息", "cat": "Learning", "sent": "Taking a short _____ after every hour of intensive study can help maintain your concentration levels." },
+                { "word": "candidate", "chinese": "考生", "cat": "Learning", "sent": "Every exam _____ must show their identification identity card before entering the examination hall." },
+                { "word": "concentrate", "chinese": "全神貫注／集中", "cat": "Learning", "sent": "It is difficult to _____ on your revision if your study room is noisy and filled with distractions." },
+                { "word": "cram school", "chinese": "補習班", "cat": "Learning", "sent": "Many students in Asian cities attend a commercial _____ after regular school hours to prepare for exams." },
+                { "word": "deadline", "chinese": "最後期限／死線", "cat": "Learning", "sent": "The professor explicitly stated that no extensions would be granted for the essay submission _____." },
+                { "word": "diploma", "chinese": "文憑", "cat": "Learning", "sent": "Upon successful completion of the two-year vocational course, students are awarded a professional _____." },
+                { "word": "equation", "chinese": "方程式", "cat": "Learning", "sent": "The mathematics teacher spent thirty minutes explaining how to solve this complex quadratic _____ step by step." },
+                { "word": "essay", "chinese": "（尤指作爲學生作業）短文", "cat": "Learning", "sent": "The English teacher asked us to write a 500-word argumentative _____ about school uniform policies." },
+                { "word": "exam stress", "chinese": "考試壓力", "cat": "Learning", "sent": "The school social worker organized a series of workshops to help students cope with severe _____." },
+                { "word": "graduate", "chinese": "畢業", "cat": "Learning", "sent": "After the students _____ from secondary school, they will move on to tertiary education or careers." },
+                { "word": "kindergarten", "chinese": "幼稚園", "cat": "Learning", "sent": "The young children learned how to share their toys and play together happily at the local _____." },
+                { "word": "lecture", "chinese": "講課", "cat": "Learning", "sent": "The university professor delivered an incredibly fascinating _____ on the psychological effects of social media." },
+                { "word": "monitor", "chinese": "觀察／監測", "cat": "Learning", "sent": "The school principal frequently uses electronic software to _____ the implementation of the new e-learning curriculum." },
+                { "word": "parental involvement", "chinese": "家長參與", "cat": "Learning", "sent": "Studies have shown that active _____ in a child's early education leads to better academic outcomes." },
+                { "word": "parental support", "chinese": "家長支持", "cat": "Learning", "sent": "Having strong _____ and encouragement can significantly boost a student's confidence during stressful times." },
+                { "word": "personalized", "chinese": "個人化的", "cat": "Learning", "sent": "The AI learning platform provides _____ exercises based on each individual student's weaknesses." },
+                { "word": "private tuition", "chinese": "私人補習", "cat": "Learning", "sent": "To catch up with her classmates in mathematics, Kelly's parents arranged weekly _____ for her." },
+                { "word": "private tutor", "chinese": "私人導師", "cat": "Learning", "sent": "The hiring of a patient _____ helped Jason improve his English oral communication skills significantly." },
+                { "word": "psychology", "chinese": "心理學", "cat": "Learning", "sent": "Students who choose to study _____ will learn about human behavior, memory, and emotional development." },
+                { "word": "research", "chinese": "研究", "cat": "Learning", "sent": "The science team conducted extensive laboratory _____ to discover a more efficient way to recycle plastic." },
+                { "word": "revision", "chinese": "溫習", "cat": "Learning", "sent": "Doing regular _____ and working on past papers can help solidify your understanding before an exam." },
+                { "word": "schedule", "chinese": "日程表", "cat": "Learning", "sent": "You should create a structural daily study _____ to allocate enough time for every elective subject." },
+                { "word": "scientific", "chinese": "科學的", "cat": "Learning", "sent": "The researchers followed a rigorous _____ method to ensure the validity and reliability of their data." },
+                { "word": "session", "chinese": "環節", "cat": "Learning", "sent": "The orientation program concluded with a dynamic Q&A _____ where freshmen asked questions about campus life." },
+                { "word": "studies", "chinese": "學業", "cat": "Learning", "sent": "It is important to maintain a healthy balance between your academic _____ and your social life." },
+                { "word": "study", "chinese": "學習", "cat": "Learning", "sent": "The library provides a quiet, well-lit environment that is ideal for focused, uninterrupted _____." },
+                { "word": "study plan", "chinese": "學習計劃", "cat": "Learning", "sent": "A well-structured _____ can help you break down a massive exam syllabus into small, manageable tasks." },
+                { "word": "study-life balance", "chinese": "學習與生活的平衡", "cat": "Learning", "sent": "Maintaining a proper _____ prevents burnout and ensures long-term mental and physical well-being." },
+                { "word": "supervise", "chinese": "監督", "cat": "Learning", "sent": "Laboratory technicians must strictly _____ the students while they handle dangerous chemical substances." },
+                { "word": "tailor", "chinese": "量身訂製", "cat": "Learning", "sent": "Experienced educators know how to _____ their instructional methods to satisfy the needs of mixed-ability classes." },
+                { "word": "the last minute", "chinese": "最後一刻", "cat": "Learning", "sent": "Leaving all your exam preparation to _____ will inevitably lead to panic and poor academic results." },
+                { "word": "tutorial", "chinese": "導修課", "cat": "Learning", "sent": "The small-group _____ session allowed university students to discuss complex philosophical concepts in detail." },
+                { "word": "tutorial classes", "chinese": "補習班", "cat": "Learning", "sent": "Enrolling in exam-oriented _____ has become a very common practice among high school students." },
+                { "word": "university", "chinese": "大學", "cat": "Learning", "sent": "Graduating from a prestigious _____ can open up many excellent career paths and job opportunities." },
+                { "word": "vocabulary", "chinese": "詞彙", "cat": "Learning", "sent": "Reading extensive English literature is a great method to expand your personal _____ range." },
+                { "word": "vocational training", "chinese": "職業訓練", "cat": "Learning", "sent": "The institute offers practical _____ courses for students who prefer hands-on technical skills over theory." },
+                { "word": "workshop", "chinese": "工作坊", "cat": "Learning", "sent": "The drama society hosted a weekend creative acting _____ for all newly joined club members." },
+                { "word": "exercise", "chinese": "鍛鍊／運動", "cat": "Leisure", "sent": "Doctors recommend that teenagers do some physical _____ regularly to stay healthy and relieve stress." },
+                { "word": "hobby", "chinese": "嗜好", "cat": "Leisure", "sent": "Finding an engaging outside _____ , such as photography or painting, can enrich your weekend school life." },
+                { "word": "pastime", "chinese": "消遣", "cat": "Leisure", "sent": "Playing video games or listening to music is a highly popular weekend _____ among modern teenagers." },
+                { "word": "recharge one’s batteries", "chinese": "通過放鬆來恢復體力", "cat": "Leisure", "sent": "Going for a peaceful walk in the country park during the holidays allowed me to completely _____." },
+                { "word": "relaxation", "chinese": "鬆弛", "cat": "Leisure", "sent": "Yoga and deep breathing exercises provide excellent methods of physical and mental _____." },
+                { "word": "unwind", "chinese": "放鬆", "cat": "Leisure", "sent": "After completing a stressful week of exams, the students went to the cinema together to relax and _____." },
+                { "word": "athlete", "chinese": "運動員", "cat": "Student Activities", "sent": "The school's elite track-and-field _____ trained rigorously every single day to win the 100-meter gold medal." },
+                { "word": "brainstorming", "chinese": "自由討論／集思廣益", "cat": "Student Activities", "sent": "During the initial project meeting, the team engaged in active _____ to generate creative design ideas." },
+                { "word": "chairperson", "chinese": "主席", "cat": "Student Activities", "sent": "The newly elected _____ of the student union chaired the first official committee meeting smoothly." },
+                { "word": "communicate", "chinese": "交流／溝通", "cat": "Student Activities", "sent": "Group assignments provide a valuable opportunity for students to learn how to _____ and cooperate effectively." },
+                { "word": "competition", "chinese": "競賽", "cat": "Student Activities", "sent": "The school debate team won the champion trophy in the territory-wide inter-school public speaking _____." },
+                { "word": "extracurricular activity", "chinese": "課外活動", "cat": "Student Activities", "sent": "Participating in an _____ can help students develop leadership skills and explore outside personal interests." },
+                { "word": "flyer", "chinese": "傳單", "cat": "Student Activities", "sent": "The drama club members distributed an eye-catching _____ to promote their upcoming annual musical play." },
+                { "word": "interact", "chinese": "互動", "cat": "Student Activities", "sent": "The orientation games were specifically designed to encourage freshmen to _____ and make new friends." },
+                { "word": "interview", "chinese": "面試", "cat": "Student Activities", "sent": "The candidate prepared thoroughly to make a good impression during his university admission _____." },
+                { "word": "orchestra", "chinese": "樂團", "cat": "Student Activities", "sent": "The school symphony _____ put on a truly magnificent performance during the annual graduation ceremony." },
+                { "word": "organize", "chinese": "組織", "cat": "Student Activities", "sent": "The student union committee worked hard to _____ a memorable Christmas ball for all forms." },
+                { "word": "overseas exchange", "chinese": "海外交流", "cat": "Student Activities", "sent": "Joining an _____ program to London allowed students to broaden their horizons and practice English." },
+                { "word": "peer", "chinese": "同儕", "cat": "Student Activities", "sent": "Teenagers are highly susceptible to _____ pressure, often changing their behavior to fit in with friends." },
+                { "word": "photographer", "chinese": "攝影師", "cat": "Student Activities", "sent": "The campus newspaper hired a talented student _____ to capture the highlights of the sports day." },
+                { "word": "rehearsal", "chinese": "排練／彩排", "cat": "Student Activities", "sent": "The choir members held a final full dress _____ on stage the evening before the official music contest." },
+                { "word": "society", "chinese": "學會", "cat": "Student Activities", "sent": "Linda decided to join the school photographic _____ to learn advanced camera and editing techniques." },
+                { "word": "student union", "chinese": "學生會", "cat": "Student Activities", "sent": "The candidates for the _____ delivered passionate campaign speeches to win their peers' votes." },
+                { "word": "teamwork", "chinese": "團隊合作", "cat": "Student Activities", "sent": "The successful execution of the science exhibition required exceptional _____ and tight coordination among all classes." },
+                { "word": "voluntary work", "chinese": "義務工作", "cat": "Student Activities", "sent": "The school organized a charity beach cleaning event to encourage students to engage in meaningful _____." },
+                { "word": "achievable", "chinese": "可實現的", "cat": "Success", "sent": "When setting personal goals, it is wise to ensure that they are realistic and fully _____." },
+                { "word": "achievement", "chinese": "成就", "cat": "Success", "sent": "Winning the prestigious international science award was a monumental _____ for the high school student." },
+                { "word": "advantage", "chinese": "優勢", "cat": "Success", "sent": "Being completely bilingual gives job applicants a clear _____ in today's global market." },
+                { "word": "attitude", "chinese": "態度", "cat": "Success", "sent": "Maintaining a positive learning _____ can help you overcome academic difficulties and achieve your potential." },
+                { "word": "benefit", "chinese": "益處", "cat": "Success", "sent": "Regular reading offers immense _____ , including vocabulary expansion and improved writing skills." },
+                { "word": "boost", "chinese": "提高／增強", "cat": "Success", "sent": "Receiving praise from the form teacher significantly helped to _____ the quiet student's self-esteem." },
+                { "word": "confidence", "chinese": "信心", "cat": "Success", "sent": "Practicing your presentation multiple times in front of a mirror can help build your oral _____." },
+                { "word": "confidently", "chinese": "有信心地", "cat": "Success", "sent": "The well-prepared debate captain stood up and spoke _____ during the final round of the match." },
+                { "word": "contribute", "chinese": "貢獻", "cat": "Success", "sent": "Every single team member must work hard and _____ their ideas to ensure project success." },
+                { "word": "demanding", "chinese": "要求嚴格的／耗費精力的", "cat": "Success", "sent": "The advanced physics syllabus is highly _____ , requiring an exceptional level of logical thinking." },
+                { "word": "disciplined", "chinese": "有紀律的", "cat": "Success", "sent": "A highly _____ student manages their time effectively and completes their assignments on schedule." },
+                { "word": "effortlessly", "chinese": "毫不費力地", "cat": "Success", "sent": "Having lived in New York for five years, Tiffany can speak fluent English completely _____." },
+                { "word": "excel", "chinese": "擅長／善於", "cat": "Success", "sent": "With consistent training and dedication, some students can _____ in both academics and sports." },
+                { "word": "gifted", "chinese": "有天賦的", "cat": "Success", "sent": "The mathematically _____ student could solve complex tertiary level equations at a very young age." },
+                { "word": "impressive", "chinese": "令人欽佩的", "cat": "Success", "sent": "The graduation exhibition showcased a highly _____ collection of student art and design pieces." },
+                { "word": "independently", "chinese": "獨立地", "cat": "Success", "sent": "Senior secondary school students are highly encouraged to read widely and learn how to study _____." },
+                { "word": "inspirational", "chinese": "勵志的", "cat": "Success", "sent": "The principal shared an incredibly _____ story about an athlete who overcame severe disabilities to win gold." },
+                { "word": "lucky charm", "chinese": "幸運符", "cat": "Success", "sent": "Sam always carries a small green crystal horse in his pocket as a personal _____ during examinations." },
+                { "word": "make good progress", "chinese": "取得良好進展", "cat": "Success", "sent": "Thanks to the intensive grammar revision sessions, the class managed to _____ in English writing." },
+                { "word": "manageable", "chinese": "可應付的", "cat": "Success", "sent": "Breaking a large project down into smaller parts makes the overall workload much more _____." },
+                { "word": "motivated", "chinese": "有動力的", "cat": "Success", "sent": "The inspiring words from her favorite basketball coach kept Jenny highly _____ to train harder." },
+                { "word": "objective", "chinese": "目標", "cat": "Success", "sent": "The primary _____ of this science experiment is to analyze the rate of chemical reactions under different heat levels." },
+                { "word": "overcome", "chinese": "克服", "cat": "Success", "sent": "With determination, patience, and peer support, you can easily _____ any learning obstacles." },
+                { "word": "perform", "chinese": "表現", "cat": "Success", "sent": "If you are overly nervous, it might negatively affect your ability to _____ well in the public exam." },
+                { "word": "play an active role", "chinese": "發揮積極作用", "cat": "Success", "sent": "Students are strongly encouraged to _____ in organizing school campus community events." },
+                { "word": "potential", "chinese": "潛能", "cat": "Success", "sent": "An excellent educator knows how to inspire students and help them achieve their full _____." },
+                { "word": "promote", "chinese": "促進／推動", "cat": "Success", "sent": "The physical education department launched a series of new sports programs to _____ health and fitness." },
+                { "word": "realistic", "chinese": "務實的", "cat": "Success", "sent": "When creating a study timetable, you must be _____ about how many hours you can stay focused." },
+                { "word": "role model", "chinese": "模範／榜樣", "cat": "Success", "sent": "The hardworking head boy is an excellent _____ for the junior secondary school students to look up to." },
+                { "word": "strength", "chinese": "長處", "cat": "Success", "sent": "Recognizing your personal _____ and weaknesses can help you choose the right tertiary university subjects." },
+                { "word": "succeed", "chinese": "成功", "cat": "Success", "sent": "If you wish to _____ in life, you must be willing to make sacrifices and work exceptionally hard." },
+                { "word": "time management", "chinese": "時間管理", "cat": "Success", "sent": "Mastering effective _____ skills allows senior high school students to balance studies and leisure activities." },
+                { "word": "trade-off", "chinese": "取捨／平衡", "cat": "Success", "sent": "Choosing to join the elite school team means a major _____ between training commitments and relaxation time." },
+                { "word": "weakness", "chinese": "弱點", "cat": "Success", "sent": "Instead of hiding your academic _____ , you should actively seek help from teachers to fix them." },
+                { "word": "with flying colours", "chinese": "出色地", "cat": "Success", "sent": "After months of intensive revision, Chloe passed the secondary school certificate exam _____." }
+            ]
+        };
+
+        const unitTitles = { 1: "Unit 1: Study and School Life" };
+
+        let studentProfile = { class: '', number: '', name: '' };
+        let activeSelectedUnit = 1; 
+        let currentLevel = 'basic';
+        let activeQuestionsPool = [];
+        let currentQuizIndex = 1; 
+        let questionIndex = 0;
+        let scoreTracker = 0;
+        let selectedChoice = null;
+
+        window.onload = function() {
+            loadStudentProfile();
+        };
+
+        function loadStudentProfile() {
+            const stored = localStorage.getItem('f4_student_profile_v1_name');
+            if (stored) {
+                studentProfile = JSON.parse(stored);
+                document.getElementById('student-display-tag').innerText = `${studentProfile.class} (${studentProfile.number}) - ${studentProfile.name}`;
+                showScreen('level-screen');
+                fetchLeaderboardData();
+            } else {
+                showRegistrationForm();
+            }
+        }
+
+        function showRegistrationForm() {
+            document.getElementById('student-class').value = "4D"; 
+            document.getElementById('student-number').value = "";
+            document.getElementById('student-name').value = "";
+            showScreen('login-screen');
+        }
+
+        function saveStudentProfile() {
+            const cls = document.getElementById('student-class').value.trim().toUpperCase();
+            const num = document.getElementById('student-number').value.trim();
+            const nm = document.getElementById('student-name').value.trim();
+
+            if (!cls || !num || !nm) {
+                alert('All structural configuration metrics (Class, No., Name) must be filled.');
+                return;
+            }
+
+            studentProfile = { class: cls, number: num, name: nm };
+            localStorage.setItem('f4_student_profile_v1_name', JSON.stringify(studentProfile));
+            document.getElementById('student-display-tag').innerText = `${cls} (${num}) - ${nm}`;
+            showScreen('level-screen');
+            fetchLeaderboardData();
+        }
+
+        function switchUnit(unitId) {
+            activeSelectedUnit = unitId;
+            document.getElementById('unit-title-display').innerText = unitTitles[unitId];
+            fetchLeaderboardData();
+        }
+
+        function showScreen(id) {
+            document.getElementById('login-screen').style.display = 'none';
+            document.getElementById('level-screen').style.display = 'none';
+            document.getElementById('menu-screen').style.display = 'none';
+            document.getElementById('quiz-screen').style.display = 'none';
+            document.getElementById('result-screen').style.display = 'none';
+            document.getElementById(id).style.display = 'block';
+        }
+
+        function selectLevel(lvl) {
+            currentLevel = lvl;
+            showMainMenu();
+        }
+
+        function showMainMenu() {
+            showScreen('menu-screen');
+            const levelLabel = currentLevel.charAt(0).toUpperCase() + currentLevel.slice(1);
+            document.getElementById('dashboard-title').innerText = `Unit ${activeSelectedUnit} - ${levelLabel}`;
+            
+            const grid = document.getElementById('quiz-grid');
+            grid.innerHTML = '';
+
+            for (let q = 1; q <= 20; q++) {
+                const card = document.createElement('div');
+                card.className = 'quiz-card';
+                card.onclick = () => startQuizModule(q);
+                
+                let rangeText = `Vocab Section Quiz ${q}`;
+                if (q <= 10) {
+                    rangeText = `Vocab ${((q - 1) * 10) + 1} - ${q * 10}`;
+                } else {
+                    rangeText = `Randomized Review Set ${q}`;
+                }
+
+                card.innerHTML = `
+                    <div>
+                        <h4 style="color:var(--text); font-size:0.95rem;">Quiz ${q}</h4>
+                        <p style="font-size:0.75rem; color:#7f8c8d; margin-top:2px;">${rangeText}</p>
+                    </div>
+                    <span class="quiz-status" id="status-u${activeSelectedUnit}-l${currentLevel}-q${q}">Start</span>
+                `;
+                grid.appendChild(card);
+                
+                const saveKey = `score_name_u${activeSelectedUnit}_l${currentLevel}_q${q}`;
+                const savedScore = localStorage.getItem(saveKey);
+                if (savedScore !== null) {
+                    const statusTag = card.querySelector('.quiz-status');
+                    statusTag.className = "quiz-status completed";
+                    statusTag.innerText = `${savedScore}/10`;
+                }
+            }
+        }
+
+        function returnToLevels() {
+            showScreen('level-screen');
+            fetchLeaderboardData();
+        }
+
+        function getQuizQuestions(unit, level, quizNum) {
+            const fullPool = fullForm4VocabularyDatabase[unit] || [];
+            if (fullPool.length === 0) return [];
+
+            let selectedSlice = [];
+            if (quizNum <= 10) {
+                // Quizzes 1 to 10 cover 100 unique vocabulary words sequentially
+                const startIndex = (quizNum - 1) * 10;
+                selectedSlice = fullPool.slice(startIndex, startIndex + 10);
+            } else {
+                // Quizzes 11 to 20 cover 100 vocabulary words randomly selected from the full list fairly
+                selectedSlice = shuffleArray(fullPool).slice(0, 10);
+            }
+
+            // Fallback safety padding
+            while (selectedSlice.length < 10 && fullPool.length > 0) {
+                const randomItem = fullPool[Math.floor(Math.random() * fullPool.length)];
+                if(!selectedSlice.includes(randomItem)) selectedSlice.push(randomItem);
+            }
+            return [...selectedSlice].slice(0, 10);
+        }
+
+        function startQuizModule(quizNum) {
+            currentQuizIndex = quizNum;
+            questionIndex = 0;
+            scoreTracker = 0;
+            activeQuestionsPool = getQuizQuestions(activeSelectedUnit, currentLevel, quizNum);
+            
+            if (activeQuestionsPool.length === 0) {
+                alert("Selected question set allocation array is unpopulated.");
+                return;
+            }
+            showScreen('quiz-screen');
+            loadActiveQuestion();
+        }
+
+        function loadActiveQuestion() {
+            selectedChoice = null;
+            const feedback = document.getElementById('feedback');
+            feedback.className = "feedback";
+            feedback.innerText = "";
+            
+            const inputBox = document.getElementById('input-box');
+            inputBox.className = "input-box";
+            inputBox.disabled = false;
+            inputBox.value = '';
+
+            document.getElementById('submit-btn').innerText = "Submit Answer";
+            document.getElementById('submit-btn').style.background = "var(--primary)";
+            document.getElementById('submit-btn').onclick = checkAnswer;
+
+            const total = activeQuestionsPool.length;
+            document.getElementById('question-counter').innerText = `Quiz ${currentQuizIndex} - Question ${questionIndex + 1} / ${total}`;
+            document.getElementById('progress-bar').style.width = `${((questionIndex) / total) * 100}%`;
+
+            const current = activeQuestionsPool[questionIndex];
+            document.getElementById('category-tag').innerText = current.cat;
+            
+            const chineseHint = document.getElementById('chinese-hint');
+            const sentenceBox = document.getElementById('sentence-box');
+            const wordSlots = document.getElementById('word-slots');
+            const choicesContainer = document.getElementById('choices-container');
+
+            chineseHint.style.display = 'none';
+            sentenceBox.style.display = 'none';
+            wordSlots.style.display = 'none';
+            inputBox.style.display = 'none';
+            choicesContainer.style.display = 'none';
+
+            if (currentLevel === 'basic') {
+                chineseHint.style.display = 'block';
+                chineseHint.innerText = `中文意思: ${current.chinese}`;
+                choicesContainer.style.display = 'grid';
+                generateMultipleChoices(current);
+            } else if (currentLevel === 'intermediate') {
+                chineseHint.style.display = 'block';
+                chineseHint.innerText = `中文意思: ${current.chinese}`;
+                wordSlots.style.display = 'flex';
+                inputBox.style.display = 'block';
+                generateSpellingSlots(current.word);
+                inputBox.focus();
+            } else if (currentLevel === 'advanced') {
+                sentenceBox.style.display = 'block';
+                sentenceBox.innerText = current.sent;
+                inputBox.style.display = 'block';
+                inputBox.focus();
+            }
+        }
+
+        function generateMultipleChoices(currentObj) {
+            const container = document.getElementById('choices-container');
+            container.innerHTML = '';
+            let choices = [currentObj.word];
+            let pool = (fullForm4VocabularyDatabase[activeSelectedUnit] || []).filter(v => v.word !== currentObj.word);
+            pool = shuffleArray(pool);
+            
+            for (let i = 0; i < Math.min(3, pool.length); i++) {
+                choices.push(pool[i].word);
+            }
+            choices = shuffleArray(choices);
+
+            choices.forEach(choice => {
+                const btn = document.createElement('button');
+                btn.className = 'choice-btn';
+                btn.innerText = choice;
+                btn.onclick = () => {
+                    container.querySelectorAll('.choice-btn').forEach(b => {
+                        b.style.borderColor = '#cbd5e1';
+                        b.style.backgroundColor = '#ffffff';
+                    });
+                    btn.style.borderColor = 'var(--primary)';
+                    btn.style.backgroundColor = '#f0edff';
+                    selectedChoice = choice;
+                };
+                container.appendChild(btn);
+            });
+        }
+
+        function generateSpellingSlots(word) {
+            const container = document.getElementById('word-slots');
+            container.innerHTML = '';
+            const cleanWord = word.replace(/\s+/g, ' '); 
+            
+            for (let i = 0; i < cleanWord.length; i++) {
+                const slot = document.createElement('div');
+                if ([' ', '.', '/', '—', '-', '’', "'"].includes(cleanWord[i])) {
+                    slot.className = 'slot space';
+                    slot.innerText = cleanWord[i] !== ' ' ? cleanWord[i] : '';
+                } else if (i === 0) {
+                    slot.className = 'slot filled';
+                    slot.innerText = cleanWord[0];
+                } else {
+                    slot.className = 'slot';
+                }
+                container.appendChild(slot);
+            }
+
+            const input = document.getElementById('input-box');
+            input.oninput = () => {
+                const val = input.value.toUpperCase();
+                const slots = container.querySelectorAll('.slot:not(.space)');
+                let userCharIdx = 0;
+                for (let k = 1; k < cleanWord.length; k++) {
+                    if ([' ', '.', '/', '—', '-', '’', "'"].includes(cleanWord[k])) continue;
+                    const slotNode = slots[userCharIdx + 1]; 
+                    if (slotNode) {
+                        if (val[userCharIdx]) {
+                            slotNode.innerText = val[userCharIdx];
+                            slotNode.classList.add('filled');
+                        } else {
+                            slotNode.innerText = '';
+                            slotNode.classList.remove('filled');
+                        }
+                    }
+                    userCharIdx++;
+                }
+            };
+        }
+
+        function normalizeString(str) {
+            return str.trim().toLowerCase().replace(/[\s\.\/—\-’']/g, '');
+        }
+
+        function checkAnswer() {
+            const current = activeQuestionsPool[questionIndex];
+            const feedback = document.getElementById('feedback');
+            const inputBox = document.getElementById('input-box');
+            let isCorrect = false;
+            let targetCorrectString = current.word.trim();
+
+            if (currentLevel === 'basic') {
+                if (!selectedChoice) {
+                    alert('Please select an option.');
+                    return;
+                }
+                isCorrect = (selectedChoice.toLowerCase().trim() === targetCorrectString.toLowerCase());
+            } else if (currentLevel === 'intermediate') {
+                const userVal = inputBox.value.trim().toLowerCase();
+                const remainderCorrect = targetCorrectString.substring(1).toLowerCase().replace(/[\s\.\/—\-’']/g, '');
+                isCorrect = (userVal.replace(/[\s\.\/—\-’']/g, '') === remainderCorrect);
+            } else if (currentLevel === 'advanced') {
+                const userVal = inputBox.value.trim().toLowerCase();
+                isCorrect = (normalizeString(userVal) === normalizeString(targetCorrectString));
+            }
+
+            feedback.classList.add('show');
+            if (isCorrect) {
+                scoreTracker++; 
+                feedback.innerText = "✓ Brilliant! Correct Answer (+1 Mark)";
+                feedback.className = "feedback show correct";
+                if (currentLevel === 'basic') {
+                    document.querySelectorAll('.choice-btn').forEach(b => {
+                        if (b.innerText.toLowerCase().trim() === targetCorrectString.toLowerCase()) b.classList.add('correct');
+                    });
+                } else {
+                    inputBox.classList.add('correct-flash');
+                    inputBox.disabled = true;
+                    document.querySelectorAll('.word-slots .slot').forEach(s => s.classList.add('correct-pulse'));
+                }
+            } else {
+                feedback.innerText = `✗ Incorrect (Answer: ${targetCorrectString})`;
+                feedback.className = "feedback show wrong";
+                if (currentLevel === 'basic') {
+                    document.querySelectorAll('.choice-btn').forEach(b => {
+                        if (b.innerText.toLowerCase().trim() === targetCorrectString.toLowerCase()) b.classList.add('correct');
+                        if (selectedChoice && b.innerText === selectedChoice) b.classList.add('wrong');
+                    });
+                } else {
+                    inputBox.classList.add('wrong-flash');
+                    inputBox.disabled = true;
+                }
+            }
+
+            const submitBtn = document.getElementById('submit-btn');
+            submitBtn.innerText = "Next Question →";
+            submitBtn.style.background = "#4a5568";
+            submitBtn.onclick = advanceQuestionStep;
+        }
+
+        function advanceQuestionStep() {
+            questionIndex++;
+            if (questionIndex < activeQuestionsPool.length) {
+                loadActiveQuestion();
+            } else {
+                completeQuizModuleSession();
+            }
+        }
+
+        function completeQuizModuleSession() {
+            showScreen('result-screen');
+            document.getElementById('progress-bar').style.width = `100%`;
+            document.getElementById('final-score-text').innerText = `Score: ${scoreTracker} / 10`;
+            
+            const saveKey = `score_name_u${activeSelectedUnit}_l${currentLevel}_q${currentQuizIndex}`;
+            localStorage.setItem(saveKey, scoreTracker);
+
+            if (scoreTracker === 10) triggerConfettiEffect();
+            transmitCloudData(scoreTracker);
+        }
+
+        // --- CLOUD LIVE SYNCHRONIZATION ALGORITHMS ---
+        function transmitCloudData(score) {
+            const syncStatus = document.getElementById('sync-status');
+            syncStatus.innerText = "Uploading marks to Google Drive...";
+
+            const payload = {
+                class: studentProfile.class,
+                number: studentProfile.number,
+                name: studentProfile.name,
+                unit: activeSelectedUnit,
+                level: currentLevel,
+                quiz: currentQuizIndex,
+                marks: score
+            };
+
+            fetch(GOOGLE_SCRIPT_URL, {
+                method: "POST",
+                mode: "no-cors",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload)
+            })
+            .then(() => { syncStatus.innerText = "Marks synced to Google Sheet!"; })
+            .catch(err => { 
+                console.error(err);
+                syncStatus.innerText = "Sync failure. Saved locally."; 
+            });
+        }
+
+        function fetchLeaderboardData() {
+            const syncStatus = document.getElementById('sync-status');
+            
+            document.getElementById('leaderboard-title-text').innerText = `🏆 Unit ${activeSelectedUnit} Live Leaderboard`;
+            syncStatus.innerText = "Syncing cloud database...";
+
+            fetch(GOOGLE_SCRIPT_URL)
+            .then(res => res.json())
+            .then(data => {
+                syncStatus.innerText = "Live records synced successfully";
+                renderAnonymizedDashboard(data);
+            })
+            .catch(err => {
+                console.error(err);
+                syncStatus.innerText = "Failed to sync. Displaying cached rows.";
+                renderAnonymizedDashboard([]);
+            });
+        }
+
+        function renderAnonymizedDashboard(recordsList) {
+            const leaderboardBody = document.getElementById('leaderboard-body');
+            leaderboardBody.innerHTML = '';
+
+            const unitFiltered = recordsList.filter(r => parseInt(r.unit) === activeSelectedUnit);
+            const studentScoresMap = {};
+
+            unitFiltered.forEach(rec => {
+                const uniqueKey = `${rec.class}_#_${rec.number}_#_${rec.name}`;
+                const quizKey = `u${rec.unit}_l${rec.level}_q${rec.quiz}`;
+                
+                if (!studentScoresMap[uniqueKey]) {
+                    studentScoresMap[uniqueKey] = {
+                        class: rec.class,
+                        number: rec.number,
+                        name: rec.name || `No. ${rec.number}`,
+                        quizzesTracked: {}
+                    };
+                }
+                
+                if (!studentScoresMap[uniqueKey].quizzesTracked[quizKey] || rec.marks > studentScoresMap[uniqueKey].quizzesTracked[quizKey]) {
+                    studentScoresMap[uniqueKey].quizzesTracked[quizKey] = parseInt(rec.marks);
+                }
+            });
+
+            const rankedArr = Object.values(studentScoresMap).map(student => {
+                let cumulativeTotal = 0;
+                for (let key in student.quizzesTracked) {
+                    cumulativeTotal += student.quizzesTracked[key];
+                }
+                return {
+                    class: student.class,
+                    number: student.number,
+                    name: student.name,
+                    totalMarks: cumulativeTotal
+                };
+            });
+
+            if (studentProfile.class && !rankedArr.find(s => s.class === studentProfile.class && s.name === studentProfile.name)) {
+                let localCumulative = 0;
+                for (let k = 0; k < localStorage.length; k++) {
+                    const lKey = localStorage.key(k);
+                    if (lKey.startsWith(`score_name_u${activeSelectedUnit}_`)) {
+                        localCumulative += parseInt(localStorage.getItem(lKey) || 0);
+                    }
+                }
+                if (localCumulative > 0) {
+                    rankedArr.push({ class: studentProfile.class, number: studentProfile.number, name: studentProfile.name, totalMarks: localCumulative });
+                }
+            }
+
+            rankedArr.sort((a, b) => b.totalMarks - a.totalMarks);
+
+            if (rankedArr.length === 0) {
+                leaderboardBody.innerHTML = `<tr><td colspan="4" style="text-align:center; color:#94a3b8;">No marks submitted for Unit 1 yet.</td></tr>`;
+                return;
+            }
+
+            rankedArr.forEach((row, idx) => {
+                const tr = document.createElement('tr');
+                let rBadge = idx + 1;
+                if (idx === 0) rBadge = `<span class="rank-badge rank-1">1</span>`;
+                else if (idx === 1) rBadge = `<span class="rank-badge rank-2">2</span>`;
+                else if (idx === 2) rBadge = `<span class="rank-badge rank-3">3</span>`;
+                
+                tr.innerHTML = `
+                    <td>${rBadge}</td>
+                    <td style="font-weight:600; color:var(--text);">${row.class}</td>
+                    <td style="text-align:left; padding-left:10px;">${row.name} <span style="font-size:0.75rem; color:#94a3b8;">(#${row.number})</span></td>
+                    <td style="font-weight:bold; color:var(--primary); text-align:right; padding-right:10px;">${row.totalMarks} Mks</td>
+                `;
+                leaderboardBody.appendChild(tr);
+            });
+        }
+
+        function shuffleArray(arr) {
+            let copied = [...arr];
+            for (let i = copied.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copied[i], copied[j]] = [copied[j], copied[i]];
+            }
+            return copied;
+        }
+
+        // --- VISUAL EFFECT FRAMEWORKS ---
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        function triggerConfettiEffect() {
+            for (let i = 0; i < 70; i++) {
+                particles.push({
+                    x: canvas.width / 2, y: canvas.height / 2 - 40,
+                    size: Math.random() * 6 + 6,
+                    color: `hsl(${Math.random() * 360}, 85%, 55%)`,
+                    speedX: (Math.random() - 0.5) * 14,
+                    speedY: (Math.random() - 0.7) * 16,
+                    gravity: 0.35, rotation: Math.random() * 360,
+                    rotationSpeed: (Math.random() - 0.5) * 8
+                });
+            }
+        }
+
+        function updateConfettiEngineLoop() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach((p, index) => {
+                p.speedY += p.gravity; p.x += p.speedX; p.y += p.speedY; p.rotation += p.rotationSpeed;
+                ctx.save(); ctx.translate(p.x, p.y); ctx.rotate((p.rotation * Math.PI) / 180);
+                ctx.fillStyle = p.color; ctx.fillRect(-p.size/2, -p.size/2, p.size, p.size); ctx.restore();
+                if (p.y > canvas.height) particles.splice(index, 1);
+            });
+            requestAnimationFrame(updateConfettiEngineLoop);
+        }
+        updateConfettiEngineLoop();
+    </script>
+</body>
+</html>
