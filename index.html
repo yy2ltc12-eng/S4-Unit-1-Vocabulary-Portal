@@ -308,165 +308,187 @@
         // --- GOOGLE SPREADSHEET CONFIGURATION ENDPOINT ---
         const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzTQsI15oqFEXpwa0pU3f_v65dzcijNeHfek8FHM2HlDcdwqQSsio-xf4SIgY8YdbwO/exec";
 
-        // Integrated complete verified Unit 1 dictionary database parsed directly from "Thematic_Vocabulary_Study_and_School_Life_S4.xlsx"
         const fullForm4VocabularyDatabase = {
             1: [
-                { "word": "cafeteria", "chinese": "（大學或大樓）自助食堂", "cat": "Campus", "sent": "The students gathered in the school _____ to buy hot lunches and chat during the recess break." },
-                { "word": "class size", "chinese": "班額", "cat": "Campus", "sent": "Many educators believe that a smaller _____ allows teachers to give more individual attention to students." },
-                { "word": "library", "chinese": "圖書館", "cat": "Campus", "sent": "You must keep your voice down when revising in the _____ so you do not disturb others." },
-                { "word": "uniform", "chinese": "制服", "cat": "Campus", "sent": "Students are required to wear their official school _____ neatly when attending the morning assembly." },
-                { "word": "ambitious", "chinese": "雄心勃勃的", "cat": "Character", "sent": "The _____ student set a goal to get straight A's in the upcoming mock examinations." },
-                { "word": "aspiring", "chinese": "有抱負的", "cat": "Character", "sent": "As an _____ young scientist, Derek spends his weekends reading academic journals and conducting experiments." },
-                { "word": "avid", "chinese": "狂熱的", "cat": "Character", "sent": "An _____ reader of history books, Chloe has acquired a vast amount of knowledge about ancient civilizations." },
-                { "word": "creativity", "chinese": "創造力", "cat": "Character", "sent": "The school art festival provides an excellent platform for students to express their _____." },
-                { "word": "dependent", "chinese": "依賴的", "cat": "Character", "sent": "Young children are entirely _____ on their parents for food, shelter, and emotional security." },
-                { "word": "hard-working", "chinese": "勤奮的", "cat": "Character", "sent": "The _____ teachers stayed up late into the night to mark the final exam papers carefully." },
-                { "word": "keep one’s nose to the grindstone", "chinese": "埋頭苦幹", "cat": "Character", "sent": "If you want to achieve top grades in the public exam, you must _____ and study diligently." },
-                { "word": "optimistic", "chinese": "樂觀的", "cat": "Character", "sent": "Despite failing his driving test twice, Ken remained _____ about passing it on his third attempt." },
-                { "word": "spirit", "chinese": "精神", "cat": "Character", "sent": "The school team demonstrated excellent sportsmanship and team _____ throughout the inter-school tournament." },
-                { "word": "stressful", "chinese": "有壓力的", "cat": "Character", "sent": "Preparing for secondary school graduation examinations can be a highly _____ experience for teenagers." },
-                { "word": "well behaved", "chinese": "表現良好", "cat": "Character", "sent": "The tour guide praised the students for being extremely _____ during the field trip to the science museum." },
-                { "word": "addiction", "chinese": "上癮", "cat": "Experience", "sent": "The school counselor organized a workshop to educate students about the dangers of video game _____." },
-                { "word": "breaking point", "chinese": "爆發點／極限", "cat": "Experience", "sent": "The intense work pressure and lack of sleep pushed the student to his emotional _____." },
-                { "word": "challenge", "chinese": "挑戰", "cat": "Experience", "sent": "Adapting to the rigorous curriculum of senior secondary school forms a significant _____ for many students." },
-                { "word": "cheer up", "chinese": "（使）振作", "cat": "Experience", "sent": "The classmates brought some fresh flowers and a get-well card to _____ their sick friend in the hospital." },
-                { "word": "concerned", "chinese": "擔心的", "cat": "Experience", "sent": "The form teacher was deeply _____ about Jason's sudden decline in academic performance." },
-                { "word": "daydream", "chinese": "發白日夢", "cat": "Experience", "sent": "The teacher told the student to focus on the blackboard and stop looking out the window to _____." },
-                { "word": "disrupt", "chinese": "擾亂", "cat": "Experience", "sent": "Students should not talk loudly or run around in the corridors, as it will _____ other classes." },
-                { "word": "doubt", "chinese": "懷疑", "cat": "Experience", "sent": "There is no _____ that consistent practice and hard work are the keys to master a new language." },
-                { "word": "embarrassed", "chinese": "尷尬的", "cat": "Experience", "sent": "Tom felt deeply _____ when his mobile phone rang loudly during the silent reading session." },
-                { "word": "failure", "chinese": "失敗", "cat": "Experience", "sent": "We should learn from our past _____ and use them as valuable lessons to achieve future success." },
-                { "word": "fruitful", "chinese": "富有成效的", "cat": "Experience", "sent": "The study group had a highly _____ afternoon, successfully solving ten difficult physics equations." },
-                { "word": "fulfilling", "chinese": "充實的", "cat": "Experience", "sent": "Participating in voluntary work and helping underprivileged children can be a deeply _____ experience." },
-                { "word": "furious", "chinese": "怒不可遏的", "cat": "Experience", "sent": "The school discipline master was _____ when he found out that someone had vandalized the library walls." },
-                { "word": "gratifying", "chinese": "心滿意足的", "cat": "Experience", "sent": "It was immensely _____ for the students to see their hard research work published in the school journal." },
-                { "word": "gruelling", "chinese": "艱辛的", "cat": "Experience", "sent": "After a _____ six-hour exam preparation session, the exhausted students finally went home to rest." },
-                { "word": "guilty", "chinese": "愧疚的", "cat": "Experience", "sent": "Sam felt extremely _____ for playing video games all weekend instead of studying for his chemistry test." },
-                { "word": "happiness", "chinese": "幸福／快樂", "cat": "Experience", "sent": "True _____ does not come from high marks alone, but from a genuine passion for learning new things." },
-                { "word": "hectic", "chinese": "忙碌的", "cat": "Experience", "sent": "With school projects, extra tutorial classes, and sports practices, Mary has a very _____ lifestyle." },
-                { "word": "incident", "chinese": "事件", "cat": "Experience", "sent": "The principal promised to look into the bullying _____ that happened near the school playground yesterday." },
-                { "word": "influence", "chinese": "影響", "cat": "Experience", "sent": "Parents and teachers have a profound _____ on shaping a teenager's values and future character." },
-                { "word": "jealous", "chinese": "嫉妒的", "cat": "Experience", "sent": "Instead of feeling _____ of your peer's success, you should congratulate them and learn from their strengths." },
-                { "word": "meaningful", "chinese": "有意義的", "cat": "Experience", "sent": "The guest speaker delivered a highly _____ lecture on how to cultivate emotional resilience." },
-                { "word": "mental health", "chinese": "精神健康", "cat": "Experience", "sent": "The education bureau has introduced new policies to promote the _____ and well-being of local students." },
-                { "word": "mentally", "chinese": "精神上", "cat": "Experience", "sent": "After revising non-stop for twelve hours, the candidate felt both physically and _____ exhausted." },
-                { "word": "nervous", "chinese": "緊張的", "cat": "Experience", "sent": "The student felt very _____ before standing up on stage to deliver his speech to the audience." },
-                { "word": "obsession", "chinese": "執念／著迷", "cat": "Experience", "sent": "An unhealthy _____ with perfect exam scores can lead to severe anxiety and academic burnout." },
-                { "word": "physically", "chinese": "身體上", "cat": "Experience", "sent": "To keep yourself _____ fit and active, you should exercise for at least thirty minutes every day." },
-                { "word": "pressure", "chinese": "壓力", "cat": "Experience", "sent": "Senior secondary school students often face tremendous academic _____ from their parents and teachers." },
-                { "word": "regret", "chinese": "後悔", "cat": "Experience", "sent": "If you do not pay attention to your studies now, you will certainly _____ it when you grow older." },
-                { "word": "relationship", "chinese": "關係", "cat": "Experience", "sent": "Open communication and mutual respect are essential for building a healthy student-teacher _____." },
-                { "word": "relieved", "chinese": "寬慰的", "cat": "Experience", "sent": "The worried parents felt immensely _____ when they heard that their child had passed the final exam." },
-                { "word": "shame", "chinese": "可惜／遺憾", "cat": "Experience", "sent": "It is a great _____ that Peter missed the school sports day finals due to a sudden ankle injury." },
-                { "word": "soothing", "chinese": "舒緩的", "cat": "Experience", "sent": "Listening to some soft classical music can have a highly _____ effect when you are studying under stress." },
-                { "word": "struggle", "chinese": "奮鬥", "cat": "Experience", "sent": "Many newly arrived non-Chinese speaking students _____ to read and write complex Chinese characters." },
-                { "word": "take part", "chinese": "參加", "cat": "Experience", "sent": "The physical education teacher encouraged every student to _____ in the annual cross-country race." },
-                { "word": "torment", "chinese": "折磨", "cat": "Experience", "sent": "The continuous fear of failing the public exam was a constant source of mental _____ for the candidate." },
-                { "word": "unfortunately", "chinese": "不幸地／遺憾地", "cat": "Experience", "sent": "_____ , the school picnic was canceled at the last minute due to a sudden amber rainstorm warning." },
-                { "word": "wear oneself/somebody out", "chinese": "使人疲憊不堪", "cat": "Experience", "sent": "If you continue to study past midnight every day without rest, you will soon _____ completely." },
-                { "word": "academic", "chinese": "學術的", "cat": "Learning", "sent": "The university provides generous scholarships to reward students with outstanding _____ achievements." },
-                { "word": "academy", "chinese": "學院", "cat": "Learning", "sent": "After finishing secondary school, Linda joined a renowned culinary _____ to pursue her dream of becoming a chef." },
-                { "word": "alumna/alumnus", "chinese": "女／男校友", "cat": "Learning", "sent": "A distinguished _____ of our school, who is now a famous doctor, came back to give an inspirational talk." },
-                { "word": "apprenticeship", "chinese": "學徒制", "cat": "Learning", "sent": "Instead of going to university, Sam chose a technical _____ to learn practical engineering skills directly." },
-                { "word": "approach", "chinese": "方法", "cat": "Learning", "sent": "The innovative teacher adopted a new pedagogical _____ to make history lessons much more engaging." },
-                { "word": "assignment", "chinese": "功課／作業／任務", "cat": "Learning", "sent": "The students were required to submit their written geography _____ before Friday afternoon." },
-                { "word": "break", "chinese": "休息", "cat": "Learning", "sent": "Taking a short _____ after every hour of intensive study can help maintain your concentration levels." },
-                { "word": "candidate", "chinese": "考生", "cat": "Learning", "sent": "Every exam _____ must show their identification identity card before entering the examination hall." },
-                { "word": "concentrate", "chinese": "全神貫注／集中", "cat": "Learning", "sent": "It is difficult to _____ on your revision if your study room is noisy and filled with distractions." },
-                { "word": "cram school", "chinese": "補習班", "cat": "Learning", "sent": "Many students in Asian cities attend a commercial _____ after regular school hours to prepare for exams." },
-                { "word": "deadline", "chinese": "最後期限／死線", "cat": "Learning", "sent": "The professor explicitly stated that no extensions would be granted for the essay submission _____." },
-                { "word": "diploma", "chinese": "文憑", "cat": "Learning", "sent": "Upon successful completion of the two-year vocational course, students are awarded a professional _____." },
-                { "word": "equation", "chinese": "方程式", "cat": "Learning", "sent": "The mathematics teacher spent thirty minutes explaining how to solve this complex quadratic _____ step by step." },
-                { "word": "essay", "chinese": "（尤指作爲學生作業）短文", "cat": "Learning", "sent": "The English teacher asked us to write a 500-word argumentative _____ about school uniform policies." },
-                { "word": "exam stress", "chinese": "考試壓力", "cat": "Learning", "sent": "The school social worker organized a series of workshops to help students cope with severe _____." },
-                { "word": "graduate", "chinese": "畢業", "cat": "Learning", "sent": "After the students _____ from secondary school, they will move on to tertiary education or careers." },
-                { "word": "kindergarten", "chinese": "幼稚園", "cat": "Learning", "sent": "The young children learned how to share their toys and play together happily at the local _____." },
-                { "word": "lecture", "chinese": "講課", "cat": "Learning", "sent": "The university professor delivered an incredibly fascinating _____ on the psychological effects of social media." },
-                { "word": "monitor", "chinese": "觀察／監測", "cat": "Learning", "sent": "The school principal frequently uses electronic software to _____ the implementation of the new e-learning curriculum." },
-                { "word": "parental involvement", "chinese": "家長參與", "cat": "Learning", "sent": "Studies have shown that active _____ in a child's early education leads to better academic outcomes." },
-                { "word": "parental support", "chinese": "家長支持", "cat": "Learning", "sent": "Having strong _____ and encouragement can significantly boost a student's confidence during stressful times." },
-                { "word": "personalized", "chinese": "個人化的", "cat": "Learning", "sent": "The AI learning platform provides _____ exercises based on each individual student's weaknesses." },
-                { "word": "private tuition", "chinese": "私人補習", "cat": "Learning", "sent": "To catch up with her classmates in mathematics, Kelly's parents arranged weekly _____ for her." },
-                { "word": "private tutor", "chinese": "私人導師", "cat": "Learning", "sent": "The hiring of a patient _____ helped Jason improve his English oral communication skills significantly." },
-                { "word": "psychology", "chinese": "心理學", "cat": "Learning", "sent": "Students who choose to study _____ will learn about human behavior, memory, and emotional development." },
-                { "word": "research", "chinese": "研究", "cat": "Learning", "sent": "The science team conducted extensive laboratory _____ to discover a more efficient way to recycle plastic." },
-                { "word": "revision", "chinese": "溫習", "cat": "Learning", "sent": "Doing regular _____ and working on past papers can help solidify your understanding before an exam." },
-                { "word": "schedule", "chinese": "日程表", "cat": "Learning", "sent": "You should create a structural daily study _____ to allocate enough time for every elective subject." },
-                { "word": "scientific", "chinese": "科學的", "cat": "Learning", "sent": "The researchers followed a rigorous _____ method to ensure the validity and reliability of their data." },
-                { "word": "session", "chinese": "環節", "cat": "Learning", "sent": "The orientation program concluded with a dynamic Q&A _____ where freshmen asked questions about campus life." },
-                { "word": "studies", "chinese": "學業", "cat": "Learning", "sent": "It is important to maintain a healthy balance between your academic _____ and your social life." },
-                { "word": "study", "chinese": "學習", "cat": "Learning", "sent": "The library provides a quiet, well-lit environment that is ideal for focused, uninterrupted _____." },
-                { "word": "study plan", "chinese": "學習計劃", "cat": "Learning", "sent": "A well-structured _____ can help you break down a massive exam syllabus into small, manageable tasks." },
-                { "word": "study-life balance", "chinese": "學習與生活的平衡", "cat": "Learning", "sent": "Maintaining a proper _____ prevents burnout and ensures long-term mental and physical well-being." },
-                { "word": "supervise", "chinese": "監督", "cat": "Learning", "sent": "Laboratory technicians must strictly _____ the students while they handle dangerous chemical substances." },
-                { "word": "tailor", "chinese": "量身訂製", "cat": "Learning", "sent": "Experienced educators know how to _____ their instructional methods to satisfy the needs of mixed-ability classes." },
-                { "word": "the last minute", "chinese": "最後一刻", "cat": "Learning", "sent": "Leaving all your exam preparation to _____ will inevitably lead to panic and poor academic results." },
-                { "word": "tutorial", "chinese": "導修課", "cat": "Learning", "sent": "The small-group _____ session allowed university students to discuss complex philosophical concepts in detail." },
-                { "word": "tutorial classes", "chinese": "補習班", "cat": "Learning", "sent": "Enrolling in exam-oriented _____ has become a very common practice among high school students." },
-                { "word": "university", "chinese": "大學", "cat": "Learning", "sent": "Graduating from a prestigious _____ can open up many excellent career paths and job opportunities." },
-                { "word": "vocabulary", "chinese": "詞彙", "cat": "Learning", "sent": "Reading extensive English literature is a great method to expand your personal _____ range." },
-                { "word": "vocational training", "chinese": "職業訓練", "cat": "Learning", "sent": "The institute offers practical _____ courses for students who prefer hands-on technical skills over theory." },
-                { "word": "workshop", "chinese": "工作坊", "cat": "Learning", "sent": "The drama society hosted a weekend creative acting _____ for all newly joined club members." },
-                { "word": "exercise", "chinese": "鍛鍊／運動", "cat": "Leisure", "sent": "Doctors recommend that teenagers do some physical _____ regularly to stay healthy and relieve stress." },
-                { "word": "hobby", "chinese": "嗜好", "cat": "Leisure", "sent": "Finding an engaging outside _____ , such as photography or painting, can enrich your weekend school life." },
-                { "word": "pastime", "chinese": "消遣", "cat": "Leisure", "sent": "Playing video games or listening to music is a highly popular weekend _____ among modern teenagers." },
-                { "word": "recharge one’s batteries", "chinese": "通過放鬆來恢復體力", "cat": "Leisure", "sent": "Going for a peaceful walk in the country park during the holidays allowed me to completely _____." },
-                { "word": "relaxation", "chinese": "鬆弛", "cat": "Leisure", "sent": "Yoga and deep breathing exercises provide excellent methods of physical and mental _____." },
-                { "word": "unwind", "chinese": "放鬆", "cat": "Leisure", "sent": "After completing a stressful week of exams, the students went to the cinema together to relax and _____." },
-                { "word": "athlete", "chinese": "運動員", "cat": "Student Activities", "sent": "The school's elite track-and-field _____ trained rigorously every single day to win the 100-meter gold medal." },
-                { "word": "brainstorming", "chinese": "自由討論／集思廣益", "cat": "Student Activities", "sent": "During the initial project meeting, the team engaged in active _____ to generate creative design ideas." },
-                { "word": "chairperson", "chinese": "主席", "cat": "Student Activities", "sent": "The newly elected _____ of the student union chaired the first official committee meeting smoothly." },
-                { "word": "communicate", "chinese": "交流／溝通", "cat": "Student Activities", "sent": "Group assignments provide a valuable opportunity for students to learn how to _____ and cooperate effectively." },
-                { "word": "competition", "chinese": "競賽", "cat": "Student Activities", "sent": "The school debate team won the champion trophy in the territory-wide inter-school public speaking _____." },
-                { "word": "extracurricular activity", "chinese": "課外活動", "cat": "Student Activities", "sent": "Participating in an _____ can help students develop leadership skills and explore outside personal interests." },
-                { "word": "flyer", "chinese": "傳單", "cat": "Student Activities", "sent": "The drama club members distributed an eye-catching _____ to promote their upcoming annual musical play." },
-                { "word": "interact", "chinese": "互動", "cat": "Student Activities", "sent": "The orientation games were specifically designed to encourage freshmen to _____ and make new friends." },
-                { "word": "interview", "chinese": "面試", "cat": "Student Activities", "sent": "The candidate prepared thoroughly to make a good impression during his university admission _____." },
-                { "word": "orchestra", "chinese": "樂團", "cat": "Student Activities", "sent": "The school symphony _____ put on a truly magnificent performance during the annual graduation ceremony." },
-                { "word": "organize", "chinese": "組織", "cat": "Student Activities", "sent": "The student union committee worked hard to _____ a memorable Christmas ball for all forms." },
-                { "word": "overseas exchange", "chinese": "海外交流", "cat": "Student Activities", "sent": "Joining an _____ program to London allowed students to broaden their horizons and practice English." },
-                { "word": "peer", "chinese": "同儕", "cat": "Student Activities", "sent": "Teenagers are highly susceptible to _____ pressure, often changing their behavior to fit in with friends." },
-                { "word": "photographer", "chinese": "攝影師", "cat": "Student Activities", "sent": "The campus newspaper hired a talented student _____ to capture the highlights of the sports day." },
-                { "word": "rehearsal", "chinese": "排練／彩排", "cat": "Student Activities", "sent": "The choir members held a final full dress _____ on stage the evening before the official music contest." },
-                { "word": "society", "chinese": "學會", "cat": "Student Activities", "sent": "Linda decided to join the school photographic _____ to learn advanced camera and editing techniques." },
-                { "word": "student union", "chinese": "學生會", "cat": "Student Activities", "sent": "The candidates for the _____ delivered passionate campaign speeches to win their peers' votes." },
-                { "word": "teamwork", "chinese": "團隊合作", "cat": "Student Activities", "sent": "The successful execution of the science exhibition required exceptional _____ and tight coordination among all classes." },
-                { "word": "voluntary work", "chinese": "義務工作", "cat": "Student Activities", "sent": "The school organized a charity beach cleaning event to encourage students to engage in meaningful _____." },
-                { "word": "achievable", "chinese": "可實現的", "cat": "Success", "sent": "When setting personal goals, it is wise to ensure that they are realistic and fully _____." },
-                { "word": "achievement", "chinese": "成就", "cat": "Success", "sent": "Winning the prestigious international science award was a monumental _____ for the high school student." },
-                { "word": "advantage", "chinese": "優勢", "cat": "Success", "sent": "Being completely bilingual gives job applicants a clear _____ in today's global market." },
-                { "word": "attitude", "chinese": "態度", "cat": "Success", "sent": "Maintaining a positive learning _____ can help you overcome academic difficulties and achieve your potential." },
-                { "word": "benefit", "chinese": "益處", "cat": "Success", "sent": "Regular reading offers immense _____ , including vocabulary expansion and improved writing skills." },
-                { "word": "boost", "chinese": "提高／增強", "cat": "Success", "sent": "Receiving praise from the form teacher significantly helped to _____ the quiet student's self-esteem." },
-                { "word": "confidence", "chinese": "信心", "cat": "Success", "sent": "Practicing your presentation multiple times in front of a mirror can help build your oral _____." },
-                { "word": "confidently", "chinese": "有信心地", "cat": "Success", "sent": "The well-prepared debate captain stood up and spoke _____ during the final round of the match." },
-                { "word": "contribute", "chinese": "貢獻", "cat": "Success", "sent": "Every single team member must work hard and _____ their ideas to ensure project success." },
-                { "word": "demanding", "chinese": "要求嚴格的／耗費精力的", "cat": "Success", "sent": "The advanced physics syllabus is highly _____ , requiring an exceptional level of logical thinking." },
-                { "word": "disciplined", "chinese": "有紀律的", "cat": "Success", "sent": "A highly _____ student manages their time effectively and completes their assignments on schedule." },
-                { "word": "effortlessly", "chinese": "毫不費力地", "cat": "Success", "sent": "Having lived in New York for five years, Tiffany can speak fluent English completely _____." },
-                { "word": "excel", "chinese": "擅長／善於", "cat": "Success", "sent": "With consistent training and dedication, some students can _____ in both academics and sports." },
-                { "word": "gifted", "chinese": "有天賦的", "cat": "Success", "sent": "The mathematically _____ student could solve complex tertiary level equations at a very young age." },
-                { "word": "impressive", "chinese": "令人欽佩的", "cat": "Success", "sent": "The graduation exhibition showcased a highly _____ collection of student art and design pieces." },
-                { "word": "independently", "chinese": "獨立地", "cat": "Success", "sent": "Senior secondary school students are highly encouraged to read widely and learn how to study _____." },
-                { "word": "inspirational", "chinese": "勵志的", "cat": "Success", "sent": "The principal shared an incredibly _____ story about an athlete who overcame severe disabilities to win gold." },
-                { "word": "lucky charm", "chinese": "幸運符", "cat": "Success", "sent": "Sam always carries a small green crystal horse in his pocket as a personal _____ during examinations." },
-                { "word": "make good progress", "chinese": "取得良好進展", "cat": "Success", "sent": "Thanks to the intensive grammar revision sessions, the class managed to _____ in English writing." },
-                { "word": "manageable", "chinese": "可應付的", "cat": "Success", "sent": "Breaking a large project down into smaller parts makes the overall workload much more _____." },
-                { "word": "motivated", "chinese": "有動力的", "cat": "Success", "sent": "The inspiring words from her favorite basketball coach kept Jenny highly _____ to train harder." },
-                { "word": "objective", "chinese": "目標", "cat": "Success", "sent": "The primary _____ of this science experiment is to analyze the rate of chemical reactions under different heat levels." },
-                { "word": "overcome", "chinese": "克服", "cat": "Success", "sent": "With determination, patience, and peer support, you can easily _____ any learning obstacles." },
-                { "word": "perform", "chinese": "表現", "cat": "Success", "sent": "If you are overly nervous, it might negatively affect your ability to _____ well in the public exam." },
-                { "word": "play an active role", "chinese": "發揮積極作用", "cat": "Success", "sent": "Students are strongly encouraged to _____ in organizing school campus community events." },
-                { "word": "potential", "chinese": "潛能", "cat": "Success", "sent": "An excellent educator knows how to inspire students and help them achieve their full _____." },
-                { "word": "promote", "chinese": "促進／推動", "cat": "Success", "sent": "The physical education department launched a series of new sports programs to _____ health and fitness." },
-                { "word": "realistic", "chinese": "務實的", "cat": "Success", "sent": "When creating a study timetable, you must be _____ about how many hours you can stay focused." },
-                { "word": "role model", "chinese": "模範／榜樣", "cat": "Success", "sent": "The hardworking head boy is an excellent _____ for the junior secondary school students to look up to." },
-                { "word": "strength", "chinese": "長處", "cat": "Success", "sent": "Recognizing your personal _____ and weaknesses can help you choose the right tertiary university subjects." },
-                { "word": "succeed", "chinese": "成功", "cat": "Success", "sent": "If you wish to _____ in life, you must be willing to make sacrifices and work exceptionally hard." },
-                { "word": "time management", "chinese": "時間管理", "cat": "Success", "sent": "Mastering effective _____ skills allows senior high school students to balance studies and leisure activities." },
-                { "word": "trade-off", "chinese": "取捨／平衡", "cat": "Success", "sent": "Choosing to join the elite school team means a major _____ between training commitments and relaxation time." },
-                { "word": "weakness", "chinese": "弱點", "cat": "Success", "sent": "Instead of hiding your academic _____ , you should actively seek help from teachers to fix them." },
-                { "word": "with flying colours", "chinese": "出色地", "cat": "Success", "sent": "After months of intensive revision, Chloe passed the secondary school certificate exam _____." }
+                // Quiz 1
+                { word: "academic achievement", chinese: "學術成就", cat: "Academic Life", sent: "The school board presented special honors to recognize her outstanding _____ this term." },
+                { word: "curriculum", chinese: "課程", cat: "Academic Life", sent: "The high school science _____ requires multiple hours of dedicated physical lab work." },
+                { word: "elective subject", chinese: "選修科目", cat: "Academic Life", sent: "Visual Arts is a highly popular _____ among creative senior grade students." },
+                { word: "compulsory subject", chinese: "必修科目", cat: "Academic Life", sent: "Mathematics remains a basic _____ that every student must finish to graduate." },
+                { word: "syllabus", chinese: "教學大綱", cat: "Academic Life", sent: "The history teacher passed out a detailed _____ outline during the first morning seminar." },
+                { word: "assignment", chinese: "作業/任務", cat: "Academic Life", sent: "Please finish your digital coding _____ before submitting it via the online platform." },
+                { word: "continuous assessment", chinese: "持續性評估", cat: "Academic Life", sent: "Our final report grades combine project profiles, short tests, and _____ metrics." },
+                { word: "examination", chinese: "考試", cat: "Academic Life", sent: "The public entrance _____ demands months of rigorous study planning to clear successfully." },
+                { word: "grade point average", chinese: "平均成績點數 (GPA)", cat: "Academic Life", sent: "Maintaining a high _____ requires consistent performance across all subject modules." },
+                { word: "transcript", chinese: "成績單", cat: "Academic Life", sent: "Universities evaluate your official high school _____ during the admissions selection phase." },
+                
+                // Quiz 2
+                { word: "attendance rate", chinese: "出勤率", cat: "School Policy", sent: "Students must preserve an 85% _____ to lock in their qualification vouchers." },
+                { word: "punctuality", chinese: "準時", cat: "School Policy", sent: "The master scheduler strictly enforces morning _____ to optimize instructional blocks." },
+                { word: "truancy", chinese: "逃學", cat: "School Policy", sent: "Repeated instances of unexcused _____ will trigger immediate intervention by counselors." },
+                { word: "disciplinary action", chinese: " disciplinary action / 紀律處分", cat: "School Policy", sent: "Vandals damaging shared computing gear face severe internal _____." },
+                { word: "school regulations", chinese: "校規", cat: "School Policy", sent: "Abiding by established _____ guarantees a secure and positive campus environment." },
+                { word: "code of conduct", chinese: "行為準則", cat: "School Policy", sent: "Our student council drafted a peer _____ to target cyberbullying issues directly." },
+                { word: "detention", chinese: "留堂", cat: "School Policy", sent: "Failing to hand in key work modules resulted in a Friday afternoon _____ block." },
+                { word: "suspension", chinese: "停學", cat: "School Policy", sent: "The principal handed down a three-day academic _____ for breaking critical campus rules." },
+                { word: "expulsion", chinese: "開除學籍", cat: "School Policy", sent: "Extreme cases of intentional property destruction can lead to direct _____ from school." },
+                { word: "prefect", chinese: "領袖生/風紀", cat: "School Policy", sent: "The morning floor _____ patrols the central walkways to assist with uniform reviews." },
+                
+                // Quiz 3
+                { word: "extracurricular activity", chinese: "課外活動", cat: "School Life", sent: "Joining an _____ helps young learners balance performance with social options." },
+                { word: "student council", chinese: "學生會", cat: "School Life", sent: "The _____ met with school leaders to lobby for longer lunch breaks." },
+                { word: "house system", chinese: "社制", cat: "School Life", sent: "The annual sports gala lets the entire campus split up into the four _____ colors." },
+                { word: "inter-school competition", chinese: "校際比賽", cat: "School Life", sent: "Our debate cohort secured the gold cup during last night's tense _____ clash." },
+                { word: "school festival", chinese: "學校節日/校慶", cat: "School Life", sent: "Local communities joined our recent anniversary _____ to view creative projects." },
+                { word: "field trip", chinese: "戶外教學/實地考察", cat: "School Life", sent: "The biology class arranged a coastal _____ to investigate marine life systems." },
+                { word: "bursary", chinese: "助學金", cat: "School Support", sent: "He secured a special financial _____ that completely covered his textbook costs." },
+                { word: "scholarship", chinese: "獎學金", cat: "School Support", sent: "She secured a full academic _____ to study physics at an overseas college." },
+                { word: "tuition fee", chinese: "學費", cat: "School Support", sent: "The private institute announced an increase in their baseline annual _____ cost." },
+                { word: "subsidy", chinese: "補貼/資助", cat: "School Support", sent: "Low-income families can apply for a technology _____ to buy study laptops." },
+                
+                // Quiz 4
+                { word: "learning motivation", chinese: "學習動機", cat: "Psychology", sent: "Inspiring interactive games can lift student _____ much better than drill worksheets." },
+                { word: "academic pressure", chinese: "學業壓力", cat: "Psychology", sent: "Senior high students face intense _____ when final examinations come near." },
+                { word: "peer support", chinese: "同儕支持", cat: "Psychology", sent: "Setting up casual study circles offers vital _____ during stressful terms." },
+                { word: "time management", chinese: "時間管理", cat: "Psychology", sent: "Mastering practical _____ lets you finish assignments without skipping sleep." },
+                { word: "procrastination", chinese: "拖延症", cat: "Psychology", sent: "Putting off work because of social media scrolls is a classic sign of _____." },
+                { word: "concentration", chinese: "專注力", cat: "Psychology", sent: "Loud study areas weaken your total _____ when memorizing complex definitions." },
+                { word: "rote learning", chinese: "死記硬背", cat: "Pedagogy", sent: "Relying purely on _____ prevents deep analytical skills from forming correctly." },
+                { word: "critical thinking", chinese: "批判性思考", cat: "Pedagogy", sent: "Debates train your _____ by forcing you to weigh different perspectives." },
+                { word: "problem-solving skill", chinese: "解決問題的能力", cat: "Pedagogy", sent: "Science projects sharpen your _____ through real-world experimentation tests." },
+                { word: "independent learning", chinese: "獨立學習", cat: "Pedagogy", sent: "Online video courses encourage _____ habits outside standard lecture halls." },
+                
+                // Quiz 5
+                { word: "classroom interaction", chinese: "課堂互動", cat: "Pedagogy", sent: "Using dynamic digital polling tools increases _____ during lesson hours." },
+                { word: "group discussion", chinese: "小組討論", cat: "Pedagogy", sent: "The teacher scheduled a ten-minute _____ to brainstorm project topics." },
+                { word: "presentation", chinese: "簡報/陳述", cat: "Pedagogy", sent: "Each team must deliver a multimedia _____ about renewable tech trends." },
+                { word: "feedback", chinese: "反饋", cat: "Pedagogy", sent: "Constructive teacher _____ helps you pinpoint exactly where your essays need tuning." },
+                { word: "self-evaluation", chinese: "自我評估", cat: "Pedagogy", sent: "Writing a brief log post encourages honest _____ of your actual study goals." },
+                { word: "peer assessment", chinese: "同儕互評", cat: "Pedagogy", sent: "The design class used a _____ grid to grade each other's layout work." },
+                { word: "learning strategy", chinese: "學習策略", cat: "Pedagogy", sent: "Using colored mind maps is an effective _____ for visual resource learners." },
+                { word: "digital literacy", chinese: "數位素養", cat: "Pedagogy", sent: "Modern study models require strong _____ to tell apart credible web data sources." },
+                { word: "information overload", chinese: "資訊超載", cat: "Psychology", sent: "Reading twenty unverified forums at once can trigger immediate _____." },
+                { word: "plagiarism", chinese: "抄襲", cat: "School Policy", sent: "Copying text straight from websites without clear citations is treated as _____." },
+                
+                // Quiz 6
+                { word: "school infrastructure", chinese: "學校基礎設施", cat: "Campus", sent: "The district funded a massive upgrade for our local _____ this year." },
+                { word: "laboratory", chinese: "實驗室", cat: "Campus", sent: "The chemistry _____ contains specialised gas hoods for dangerous compound tests." },
+                { word: "multimedia room", chinese: "多媒體教室", cat: "Campus", sent: "The media cohort reserved the _____ to edit their documentary tracks." },
+                { word: "gymnasium", chinese: "體育館", cat: "Campus", sent: "Indoor basketball trials take place inside the central climate-controlled _____." },
+                { word: "auditorium", chinese: "禮堂", cat: "Campus", sent: "The principal welcomed parents to the main _____ for the award night." },
+                { word: "library resources", chinese: "圖書館資源", cat: "Campus", sent: "Students can tap into digital _____ like academic databases from home." },
+                { word: "e-learning platform", chinese: "電子學習平台", cat: "Campus", sent: "Our online _____ hosts all assignment sheets and recorded lecture files." },
+                { word: "virtual classroom", chinese: "虛擬教室", cat: "Campus", sent: "Bad weather forced the system to switch lessons over to a _____ setup." },
+                { word: "educational software", chinese: "教育軟件", cat: "Campus", sent: "The math department bought advanced _____ to model geometric formulas." },
+                { word: "interactive whiteboard", chinese: "互動電子白板", cat: "Campus", sent: "The instructor drew complex chart arcs directly onto the touch-sensitive _____." },
+                
+                // Quiz 7
+                { word: "career guidance", chinese: "職業輔導", cat: "Guidance", sent: "The school counselor provides custom _____ to match profiles with jobs." },
+                { word: "mock examination", chinese: "模擬考試", cat: "Academic Life", sent: "Sitting for the _____ lets you gauge your pace before the final test date." },
+                { word: "study leave", chinese: "溫書假", cat: "Academic Life", sent: "Form 4 students receive two weeks of private _____ before finals start." },
+                { word: "higher education", chinese: "高等教育", cat: "Future", sent: "Securing good exam profiles opens up valuable options in _____ fields." },
+                { word: "vocational training", chinese: "職業培訓", cat: "Future", sent: "Technical colleges offer direct _____ for trades like automotive design." },
+                { word: "apprenticeship", chinese: "學徒制", cat: "Future", sent: "He combined classroom hours with a hands-on engineering _____ position." },
+                { word: "university admission", chinese: "大學錄取", cat: "Future", sent: "Competition for top-tier _____ grows fiercer among senior high streams." },
+                { word: "personal statement", chinese: "個人陳述", cat: "Future", sent: "Your college application dossier must feature an impactful _____ essay." },
+                { word: "recommendation letter", chinese: "推薦信", cat: "Future", sent: "The form teacher wrote a stellar _____ detailing her leadership roles." },
+                { word: "interview skills", chinese: "面試技巧", cat: "Future", sent: "Career week workshops help students practice vital _____ through mock panels." },
+                
+                // Quiz 8
+                { word: "school community", chinese: "學校社群", cat: "School Life", sent: "Alumni networks work actively to maintain ties within our _____." },
+                { word: "sense of belonging", chinese: "歸屬感", cat: "Psychology", sent: "Joining campus musical clubs builds a strong _____ among new pupils." },
+                { word: "teacher-student ratio", chinese: "師生比例", cat: "School Profile", sent: "A low _____ ensures that every single learner gains personal focus." },
+                { word: "academic performance", chinese: "學業表現", cat: "Academic Life", sent: "Parents track monthly quiz charts to evaluate their children's _____." },
+                { word: "literacy", chinese: "讀寫能力", cat: "Academic Life", sent: "Primary institutions devote massive resources to foundational language _____." },
+                { word: "numeracy", chinese: "計算能力", cat: "Academic Life", sent: "Early math drills are designed to strengthen basic analytical _____ skills." },
+                { word: "co-educational school", chinese: "男女合校", cat: "School Profile", sent: "A standard _____ allows diverse social viewpoints to develop naturally." },
+                { word: "single-sex school", chinese: "單性別學校", cat: "School Profile", sent: "Some parents pick a _____ environment to lower social distractions." },
+                { word: "boarding school", chinese: "寄宿學校", cat: "School Profile", sent: "Living in a residential _____ teaches adolescents independent daily habits." },
+                { word: "day school", chinese: "日間學校", cat: "School Profile", sent: "He commutes back home via the local train system after his _____ hours end." },
+                
+                // Quiz 9
+                { word: "orientation week", chinese: "迎新週", cat: "School Life", sent: "The campus organized campus tours during the autumn _____ window." },
+                { word: "graduation ceremony", chinese: "畢業典禮", cat: "School Life", sent: "Families gathered inside the stadium to watch the senior _____ scale." },
+                { word: "alumni association", chinese: "校友會", cat: "School Life", sent: "The school's _____ coordinates regular fundraising events for tech labs." },
+                { word: "parent-teacher meeting", chinese: "家長教師會", cat: "School Life", sent: "Instructors discuss midterm feedback updates during the evening _____." },
+                { word: "school open day", chinese: "學校開放日", cat: "School Life", sent: "Prospective families visited science labs during the yearly _____ events." },
+                { word: "sports day", chinese: "運動會", cat: "School Life", sent: "He secured two individual gold medals during our campus _____ meet." },
+                { word: "speech day", chinese: "頒獎典禮/畢業禮", cat: "School Life", sent: "The guest speaker urged graduates to chase their goals during _____." },
+                { word: "school uniform", chinese: "校服", cat: "School Policy", sent: "Pupils must wear their official _____ when representing us at contests." },
+                { word: "student database", chinese: "學生資料庫", cat: "Administration", sent: "The registrar inputs attendance figures directly into the secure _____." },
+                { word: "school budget", chinese: "學校預算", cat: "Administration", sent: "The administrative panel allocated more funds in this year's _____ for books." },
+                
+                // Quiz 10
+                { word: "curriculum design", chinese: "課程設計", cat: "Pedagogy", sent: "Effective _____ matches logical learning stages with fun study items." },
+                { word: "lesson plan", chinese: "教案", cat: "Pedagogy", sent: "The student teacher carefully organized a multi-stage daily _____ outline." },
+                { word: "teaching methodology", chinese: "教學方法", cat: "Pedagogy", sent: "Adopting an active _____ helps boost long-term retention metrics." },
+                { word: "classroom management", chinese: "課堂管理", cat: "Pedagogy", sent: "Firm _____ keeps learning zones running smoothly without disruptions." },
+                { word: "formative assessment", chinese: "形成性評估", cat: "Pedagogy", sent: "A brief check quiz serves as a useful tool for rapid _____ tasks." },
+                { word: "summative assessment", chinese: "總結性評估", cat: "Pedagogy", sent: "The massive final exam counts as the definitive _____ for the course." },
+                { word: "rubric", chinese: "評分標準", cat: "Pedagogy", sent: "The essay assignment sheet includes a transparent grading _____ grid." },
+                { word: "learning outcome", chinese: "學習成果", cat: "Pedagogy", sent: "The primary _____ is for students to solve algebraic vectors smoothly." },
+                { word: "differentiated learning", chinese: "差異化學習", cat: "Pedagogy", sent: "Providing extra helper cards supports a model of _____ in class." },
+                { word: "special educational needs", chinese: "特殊教育需求 (SEN)", cat: "Guidance", sent: "The modern facility offers dedicated tool resources for _____ cases." },
+                
+                // Quiz 11
+                { word: "peer counseling", chinese: "同儕輔導", cat: "Guidance", sent: "Senior students receive leadership training to run our campus _____ program." },
+                { word: "pastoral care", chinese: "關懷輔導/學生福祉", cat: "Guidance", sent: "The institute's extensive _____ program tracks mental health profiles." },
+                { word: "disciplinary board", chinese: "紀律委員會", cat: "School Policy", sent: "The formal _____ convened to analyze serious student infraction claims." },
+                { word: "school counselor", chinese: "學校輔導員", cat: "Guidance", sent: "Talk to our full-time _____ if you face heavy stress or personal issues." },
+                { word: "career expo", chinese: "職業博覽會", cat: "Future", sent: "Form 4 classes attended the local _____ to speak with university staff." },
+                { word: "work experience", chinese: "工作經驗", cat: "Future", sent: "Completing a summer internship offers practical _____ for your resume." },
+                { word: "internship", chinese: "實習", cat: "Future", sent: "Her banking _____ provided an insider view of corporate market fields." },
+                { word: "job shadowing", chinese: "職場跟崗實習", cat: "Future", sent: "He spent three days doing _____ alongside a professional hospital surgeon." },
+                { word: "soft skills", chinese: "軟實力", cat: "Future", sent: "Corporate entities value vital _____ like empathy and active listening." },
+                { word: "hard skills", chinese: "硬實力", cat: "Future", sent: "Learning Python programming gives you tangible _____ for the job market." },
+                
+                // Quiz 12
+                { word: "academic citation", chinese: "學術引用", cat: "Academic Life", sent: "Every research paper must employ correct _____ formats to avoid errors." },
+                { word: "reference list", chinese: "參考文獻列表", cat: "Academic Life", sent: "Append a complete _____ at the back of your extended essay packet." },
+                { word: "literature review", chinese: "文獻探討", cat: "Academic Life", sent: "The science candidate finished an exhaustive _____ before starting labs." },
+                { word: "research methodology", chinese: "研究方法", cat: "Academic Life", sent: "The history track outlines its _____ in the opening chapter block." },
+                { word: "data analysis", chinese: "資料分析", cat: "Academic Life", sent: "We used advanced spreadsheet formulas to speed up our project's _____." },
+                { word: "fieldwork", chinese: "實地考察工作", cat: "Academic Life", sent: "Geography streams spent weeks conducting soil tracking _____ near hills." },
+                { word: "questionnaire", chinese: "問卷調查", cat: "Academic Life", sent: "The sociology team distributed a digital _____ to gather survey inputs." },
+                { word: "case study", chinese: "個案研究", cat: "Academic Life", sent: "The business class analyzed a detailed _____ on marketing triumphs." },
+                { word: "hypothesis", chinese: "假設", cat: "Academic Life", sent: "Your laboratory test steps must prove or disprove your core _____." },
+                { word: "empirical evidence", chinese: "經驗證據/實證", cat: "Academic Life", sent: "Scientific arguments demand clear _____ over simple personal opinions." },
+                
+                // Quiz 13
+                { word: "school climate", chinese: "學校氛圍", cat: "School Profile", sent: "A supportive _____ helps students feel safe to express creative ideas." },
+                { word: "academic calendar", chinese: "學校行事曆", cat: "Administration", sent: "Check the official _____ online to find upcoming term holiday dates." },
+                { word: "timetable", chinese: "時間表/課表", cat: "Administration", sent: "The office released the modified exam room _____ on Monday morning." },
+                { word: "period", chinese: "課時/節次", cat: "Administration", sent: "We have a double chemistry lab block scheduled for the third _____." },
+                { word: "recess", chinese: "小憩/課間休息", cat: "School Life", sent: "Students rushed out to the outdoor courts when the morning _____ bell rang." },
+                { word: "lunch break", chinese: "午休時間", cat: "School Life", sent: "The student lounge fills up with club members during the midday _____." },
+                { word: "assembly", chinese: "集會", cat: "School Life", sent: "The morning _____ features regular announcements and music showcases." },
+                { word: "staff room", chinese: "教員室", cat: "Campus", sent: "Please hand your late worksheets directly to the box inside the _____." },
+                { word: "sick bay", chinese: "醫務室", cat: "Campus", sent: "He rested inside the air-conditioned _____ after feeling dizzy on courts." },
+                { word: "school tuck shop", chinese: "學校小賣部", cat: "Campus", sent: "Pupils lined up near the _____ to buy quick hot meals during recess." },
+                
+                // Quiz 14
+                { word: "student textbook", chinese: "學生教科書", cat: "Academic Life", sent: "Please remember to bring your English _____ to every lecture block." },
+                { word: "reference book", chinese: "參考書", cat: "Academic Life", sent: "The library kept extra copies of the history _____ on special shelves." },
+                { word: "exercise book", chinese: "練習本", cat: "Academic Life", sent: "The instructor gathered every student math _____ to grade equations." },
+                { word: "past paper", chinese: "歷屆試題", cat: "Academic Life", sent: "Practicing with a _____ helps you master typical public test styles." },
+                { word: "marking scheme", chinese: "評分標準/答案", cat: "Academic Life", sent: "Review the official _____ to understand exactly how marks are given." },
+                { word: "examiner", chinese: "主考官", cat: "Academic Life", sent: "The external _____ walked down aisle rows to verify student identity cards." },
+                { word: "invigilator", chinese: "監考員", cat: "Academic Life", sent: "The room _____ announced that phones must be powered off completely." },
+                { word: "candidate number", chinese: "考生編號", cat: "Academic Life", sent: "Write your unique _____ clearly at the top right of the answer sheet." },
+                { word: "admission form", chinese: "准考證", cat: "Academic Life", sent: "Do not forget to present your official _____ before entering hall rows." },
+                { word: "examination hall", chinese: "考場", cat: "Academic Life", sent: "Absolute silence must be maintained inside the main _____ at all times." },
+                
+                // Quiz 15
+                { word: "extracurricular club", chinese: "課外活動社團", cat: "School Life", sent: "He signed up for the robotics _____ to learn drone building methods." },
+                { word: "school band", chinese: "學校樂團", cat: "School Life", sent: "The award-winning _____ practiced their brass tracks for speech day." },
+                { word: "sports team", chinese: "運動隊", cat: "School Life", sent: "Our basketball _____ qualified for the national tournament finals." },
+                { word: "debate society", chinese: "辯論學會", cat: "School Life", sent: "Joining the _____ sharpens public speaking and analytical thinking." },
+                { word: "drama club", chinese: "戲劇社", cat: "School Life", sent: "The _____ is holding open auditions for the upcoming annual play." },
+                { word: "volunteer group", chinese: "志工團體", cat: "School Life", sent: "The student _____ organized a neighborhood food bank donation drive." },
+                { word: "prefect cohort", chinese: "風紀團隊", cat: "School Life", sent: "The incoming _____ completed a leadership orientation training camp." },
+                { word: "student leader", chinese: "學生領袖", cat: "School Life", sent: "A strong _____ listens carefully to peer feedback before pitching changes." },
+                { word: "school ethos", chinese: "校風/學校精神", cat: "School Profile", sent: "Honesty and hard work form the foundational core of our _____." },
+                { word: "academic excellence", chinese: "學術卓越", cat: "Academic Life", sent: "The institute aims to foster _____ while maintaining student welfare." }
             ]
         };
 
@@ -555,10 +577,9 @@
                 card.onclick = () => startQuizModule(q);
                 
                 let rangeText = `Vocab Section Quiz ${q}`;
-                if (q <= 10) {
-                    rangeText = `Vocab ${((q - 1) * 10) + 1} - ${q * 10}`;
-                } else {
-                    rangeText = `Randomized Review Set ${q}`;
+                if (activeSelectedUnit === 1) {
+                    if (q <= 15) rangeText = `Vocab ${((q - 1) * 10) + 1} - ${q * 10}`;
+                    else rangeText = `Cumulative Review Set ${q}`;
                 }
 
                 card.innerHTML = `
@@ -590,16 +611,16 @@
             if (fullPool.length === 0) return [];
 
             let selectedSlice = [];
-            if (quizNum <= 10) {
-                // Quizzes 1 to 10 cover 100 unique vocabulary words sequentially
-                const startIndex = (quizNum - 1) * 10;
-                selectedSlice = fullPool.slice(startIndex, startIndex + 10);
-            } else {
-                // Quizzes 11 to 20 cover 100 vocabulary words randomly selected from the full list fairly
-                selectedSlice = shuffleArray(fullPool).slice(0, 10);
+            if (unit === 1) {
+                if (quizNum <= 15) {
+                    const startIndex = (quizNum - 1) * 10;
+                    selectedSlice = fullPool.slice(startIndex, startIndex + 10);
+                } else {
+                    // Random review from the full pool of 150 unique elements
+                    selectedSlice = shuffleArray(fullPool).slice(0, 10);
+                }
             }
 
-            // Fallback safety padding
             while (selectedSlice.length < 10 && fullPool.length > 0) {
                 const randomItem = fullPool[Math.floor(Math.random() * fullPool.length)];
                 if(!selectedSlice.includes(randomItem)) selectedSlice.push(randomItem);
@@ -710,7 +731,7 @@
             
             for (let i = 0; i < cleanWord.length; i++) {
                 const slot = document.createElement('div');
-                if ([' ', '.', '/', '—', '-', '’', "'"].includes(cleanWord[i])) {
+                if ([' ', '.', '/', '—', '-', '(', ')'].includes(cleanWord[i])) {
                     slot.className = 'slot space';
                     slot.innerText = cleanWord[i] !== ' ' ? cleanWord[i] : '';
                 } else if (i === 0) {
@@ -728,7 +749,7 @@
                 const slots = container.querySelectorAll('.slot:not(.space)');
                 let userCharIdx = 0;
                 for (let k = 1; k < cleanWord.length; k++) {
-                    if ([' ', '.', '/', '—', '-', '’', "'"].includes(cleanWord[k])) continue;
+                    if ([' ', '.', '/', '—', '-', '(', ')'].includes(cleanWord[k])) continue;
                     const slotNode = slots[userCharIdx + 1]; 
                     if (slotNode) {
                         if (val[userCharIdx]) {
@@ -742,10 +763,6 @@
                     userCharIdx++;
                 }
             };
-        }
-
-        function normalizeString(str) {
-            return str.trim().toLowerCase().replace(/[\s\.\/—\-’']/g, '');
         }
 
         function checkAnswer() {
@@ -763,11 +780,11 @@
                 isCorrect = (selectedChoice.toLowerCase().trim() === targetCorrectString.toLowerCase());
             } else if (currentLevel === 'intermediate') {
                 const userVal = inputBox.value.trim().toLowerCase();
-                const remainderCorrect = targetCorrectString.substring(1).toLowerCase().replace(/[\s\.\/—\-’']/g, '');
-                isCorrect = (userVal.replace(/[\s\.\/—\-’']/g, '') === remainderCorrect);
+                const remainderCorrect = targetCorrectString.substring(1).toLowerCase().replace(/[\s\.\/—\-\(\)]/g, '');
+                isCorrect = (userVal.replace(/[\s\.\/—\-\(\)]/g, '') === remainderCorrect);
             } else if (currentLevel === 'advanced') {
                 const userVal = inputBox.value.trim().toLowerCase();
-                isCorrect = (normalizeString(userVal) === normalizeString(targetCorrectString));
+                isCorrect = (userVal.replace(/[\s\.\/—\-\(\)]/g, '') === targetCorrectString.toLowerCase().replace(/[\s\.\/—\-\(\)]/g, ''));
             }
 
             feedback.classList.add('show');
@@ -876,7 +893,10 @@
             const leaderboardBody = document.getElementById('leaderboard-body');
             leaderboardBody.innerHTML = '';
 
+            // Filter for selected Unit only
             const unitFiltered = recordsList.filter(r => parseInt(r.unit) === activeSelectedUnit);
+
+            // Calculate Cumulative Scores for the entire unit 
             const studentScoresMap = {};
 
             unitFiltered.forEach(rec => {
@@ -897,6 +917,7 @@
                 }
             });
 
+            // Convert map to a sortable array and aggregate cumulative totals
             const rankedArr = Object.values(studentScoresMap).map(student => {
                 let cumulativeTotal = 0;
                 for (let key in student.quizzesTracked) {
@@ -910,6 +931,7 @@
                 };
             });
 
+            // Local fallback injector if working offline
             if (studentProfile.class && !rankedArr.find(s => s.class === studentProfile.class && s.name === studentProfile.name)) {
                 let localCumulative = 0;
                 for (let k = 0; k < localStorage.length; k++) {
@@ -923,6 +945,7 @@
                 }
             }
 
+            // Sort descending
             rankedArr.sort((a, b) => b.totalMarks - a.totalMarks);
 
             if (rankedArr.length === 0) {
@@ -947,6 +970,7 @@
             });
         }
 
+        // Fisher-Yates array shuffling algorithm
         function shuffleArray(arr) {
             let copied = [...arr];
             for (let i = copied.length - 1; i > 0; i--) {
